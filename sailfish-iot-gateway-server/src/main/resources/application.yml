@@ -1,0 +1,95 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: sailfish-iot-gateway-server
+  profiles:
+    active: dev
+
+  # Kafka配置
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      retries: 3
+      batch-size: 16384
+      linger-ms: 10
+      buffer-memory: 33554432
+    consumer:
+      group-id: sailfish-gateway-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: latest
+      enable-auto-commit: false
+      max-poll-records: 100
+
+  # Jackson配置
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+    serialization:
+      write-dates-as-timestamps: false
+
+# Dubbo配置
+dubbo:
+  application:
+    name: ${spring.application.name}
+  registry:
+    address: nacos://localhost:8848
+  protocol:
+    name: dubbo
+    port: 20880
+  scan:
+    base-packages: com.sailfish.gateway.adapter.in.dubbo
+
+# 网关配置
+gateway:
+  server:
+    port: 9999
+    boss-threads: 1
+    worker-threads: 8
+    max-connections: 10000
+    so-backlog: 1024
+    so-keep-alive: true
+    tcp-no-delay: true
+  heartbeat:
+    reader-idle-time: 300
+    writer-idle-time: 0
+    all-idle-time: 0
+  business:
+    thread-pool:
+      core-size: 16
+      max-size: 32
+      queue-capacity: 1000
+      keep-alive-seconds: 60
+      thread-name-prefix: gateway-biz-
+  kafka:
+    topics:
+      upstream-data: UPSTREAM_DATA_TOPIC
+      device-reply: DEVICE_REPLY_TOPIC
+
+# 监控配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+# 日志配置
+logging:
+  level:
+    com.sailfish.gateway: INFO
+    io.netty: INFO
+    org.apache.kafka: INFO
+    org.apache.dubbo: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [%X{traceId}] %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [%X{traceId}] %logger{36} - %msg%n"
+  file:
+    name: logs/sailfish-gateway.log
