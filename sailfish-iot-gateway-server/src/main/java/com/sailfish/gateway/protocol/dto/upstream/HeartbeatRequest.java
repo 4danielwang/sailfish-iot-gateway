@@ -1,18 +1,10 @@
 package com.sailfish.gateway.protocol.dto.upstream;
 
-import com.sailfish.gateway.common.annotation.YunChargeCommand;
-import com.sailfish.gateway.common.enums.MessageDirection;
-
 /**
  * 0x03 心跳上报
  *
  * @author sailfish
  */
-@YunChargeCommand(
-        frameType = 0x03,
-        direction = MessageDirection.UPSTREAM,
-        description = "心跳上报"
-)
 public class HeartbeatRequest {
 
     /**

@@ -1,8 +1,5 @@
 package com.sailfish.gateway.protocol.dto.downstream;
 
-import com.sailfish.gateway.common.annotation.YunChargeCommand;
-import com.sailfish.gateway.common.enums.MessageDirection;
-
 import java.time.LocalDateTime;
 
 /**
@@ -10,12 +7,6 @@ import java.time.LocalDateTime;
  *
  * @author sailfish
  */
-@YunChargeCommand(
-        frameType = 0x56,
-        direction = MessageDirection.DOWNSTREAM,
-        description = "时间设置",
-        needReply = true
-)
 public class TimeSetting {
 
     private String pileCode;

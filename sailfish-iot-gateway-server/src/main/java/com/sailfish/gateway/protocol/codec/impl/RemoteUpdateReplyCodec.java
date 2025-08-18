@@ -1,16 +1,15 @@
 package com.sailfish.gateway.protocol.codec.impl;
 
+import com.sailfish.gateway.common.annotation.MessageCodec;
 import com.sailfish.gateway.common.utils.BCDUtil;
 import com.sailfish.gateway.protocol.codec.IMessageBodyCodec;
-import com.sailfish.gateway.protocol.dto.upstream_ack.RemoteUpdateReply;
+import com.sailfish.gateway.protocol.dto.downstream_ack.RemoteUpdateReply;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import org.springframework.stereotype.Component;
-import com.sailfish.gateway.common.annotation.YunChargeCommand;
-import com.sailfish.gateway.common.enums.MessageDirection;
 
 @Component
-@YunChargeCommand(frameType = (byte) 0x93, direction = MessageDirection.UPSTREAM_REPLY)
+@MessageCodec(frameType = (byte) 0x93)
 public class RemoteUpdateReplyCodec implements IMessageBodyCodec<RemoteUpdateReply> {
     @Override
     public RemoteUpdateReply decode(ByteBuf bodyBuffer) {

@@ -1,18 +1,10 @@
-package com.sailfish.gateway.protocol.dto.upstream_ack;
-
-import com.sailfish.gateway.common.annotation.YunChargeCommand;
-import com.sailfish.gateway.common.enums.MessageDirection;
+package com.sailfish.gateway.protocol.dto.downstream_ack;
 
 /**
  * 0x93 远程升级应答
  *
  * @author sailfish
  */
-@YunChargeCommand(
-        frameType = (byte) 0x93,
-        direction = MessageDirection.UPSTREAM_REPLY,
-        description = "远程升级应答"
-)
 public class RemoteUpdateReply {
 
     private String pileCode;

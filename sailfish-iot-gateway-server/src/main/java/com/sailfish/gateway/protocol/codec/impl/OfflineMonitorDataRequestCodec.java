@@ -1,6 +1,6 @@
 package com.sailfish.gateway.protocol.codec.impl;
 
-import com.sailfish.gateway.common.annotation.YunChargeCommand;
+import com.sailfish.gateway.common.annotation.MessageCodec;
 import com.sailfish.gateway.common.utils.BCDUtil;
 import com.sailfish.gateway.protocol.codec.IMessageBodyCodec;
 import com.sailfish.gateway.protocol.dto.upstream.OfflineMonitorDataRequest;
@@ -9,10 +9,9 @@ import io.netty.buffer.Unpooled;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
-import com.sailfish.gateway.common.enums.MessageDirection;
 
 @Component
-@YunChargeCommand(frameType = 0x13, direction = MessageDirection.UPSTREAM)
+@MessageCodec(frameType = 0x13)
 public class OfflineMonitorDataRequestCodec implements IMessageBodyCodec<OfflineMonitorDataRequest> {
     @Override
     public OfflineMonitorDataRequest decode(ByteBuf bodyBuffer) {

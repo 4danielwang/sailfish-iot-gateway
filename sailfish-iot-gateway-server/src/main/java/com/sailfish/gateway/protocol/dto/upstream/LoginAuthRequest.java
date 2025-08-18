@@ -1,18 +1,10 @@
 package com.sailfish.gateway.protocol.dto.upstream;
 
-import com.sailfish.gateway.common.annotation.YunChargeCommand;
-import com.sailfish.gateway.common.enums.MessageDirection;
-
 /**
  * 0x01 登录认证请求
  *
  * @author sailfish
  */
-@YunChargeCommand(
-        frameType = 0x01,
-        direction = MessageDirection.UPSTREAM,
-        description = "登录认证请求"
-)
 public class LoginAuthRequest {
     private String pileCode; // BCD 桩编码
     private byte pileType; // BIN 桩类型

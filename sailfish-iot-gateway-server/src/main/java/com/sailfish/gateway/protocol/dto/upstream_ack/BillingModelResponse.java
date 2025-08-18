@@ -1,7 +1,4 @@
-package com.sailfish.gateway.protocol.dto.downstream_ack;
-
-import com.sailfish.gateway.common.annotation.YunChargeCommand;
-import com.sailfish.gateway.common.enums.MessageDirection;
+package com.sailfish.gateway.protocol.dto.upstream_ack;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -11,11 +8,6 @@ import java.util.List;
  *
  * @author sailfish
  */
-@YunChargeCommand(
-        frameType = 0x0A,
-        direction = MessageDirection.DOWNSTREAM_REPLY,
-        description = "计费模型应答"
-)
 public class BillingModelResponse {
 
     private String pileCode;

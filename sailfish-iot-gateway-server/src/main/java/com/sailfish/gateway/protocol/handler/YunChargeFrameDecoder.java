@@ -2,6 +2,7 @@ package com.sailfish.gateway.protocol.handler;
 
 import com.sailfish.gateway.common.Constants;
 import io.netty.handler.codec.LengthFieldBasedFrameDecoder;
+import org.springframework.stereotype.Component;
 
 public class YunChargeFrameDecoder extends LengthFieldBasedFrameDecoder {
 

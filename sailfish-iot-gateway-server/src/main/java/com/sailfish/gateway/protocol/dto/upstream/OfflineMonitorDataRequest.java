@@ -1,8 +1,5 @@
 package com.sailfish.gateway.protocol.dto.upstream;
 
-import com.sailfish.gateway.common.annotation.YunChargeCommand;
-import com.sailfish.gateway.common.enums.MessageDirection;
-
 import java.math.BigDecimal;
 
 /**
@@ -10,11 +7,6 @@ import java.math.BigDecimal;
  *
  * @author sailfish
  */
-@YunChargeCommand(
-        frameType = 0x13,
-        direction = MessageDirection.UPSTREAM,
-        description = "离线监控数据上报"
-)
 public class OfflineMonitorDataRequest {
 
     private String transactionNo;

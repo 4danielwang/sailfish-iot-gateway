@@ -7,6 +7,7 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.kafka.annotation.EnableKafka;
 
 import com.sailfish.gateway.config.GatewayProperties;
+import org.springframework.scheduling.annotation.EnableAsync;
 
 /**
  * Sailfish IoT Gateway Server 主启动类
@@ -17,6 +18,7 @@ import com.sailfish.gateway.config.GatewayProperties;
 @EnableConfigurationProperties(GatewayProperties.class)
 @EnableKafka
 @EnableDubbo
+@EnableAsync
 public class SailfishIotGatewayServerApplication {
 
     public static void main(String[] args) {

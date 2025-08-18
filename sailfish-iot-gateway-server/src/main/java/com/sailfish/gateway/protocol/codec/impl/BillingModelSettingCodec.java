@@ -1,5 +1,6 @@
 package com.sailfish.gateway.protocol.codec.impl;
 
+import com.sailfish.gateway.common.annotation.MessageCodec;
 import com.sailfish.gateway.protocol.codec.IMessageBodyCodec;
 import com.sailfish.gateway.protocol.dto.downstream.BillingModelSetting;
 import com.sailfish.gateway.common.utils.BCDUtil;
@@ -8,14 +9,11 @@ import io.netty.buffer.Unpooled;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
-import com.sailfish.gateway.common.annotation.YunChargeCommand;
-import com.sailfish.gateway.common.enums.MessageDirection;
 
 @Component
-@YunChargeCommand(frameType = 0x58, direction = MessageDirection.DOWNSTREAM)
+@MessageCodec(frameType = 0x58)
 public class BillingModelSettingCodec implements IMessageBodyCodec<BillingModelSetting> {
     @Override
     public BillingModelSetting decode(ByteBuf bodyBuffer) {

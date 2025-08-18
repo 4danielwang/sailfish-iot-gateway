@@ -1,19 +1,10 @@
 package com.sailfish.gateway.protocol.dto.downstream;
 
-import com.sailfish.gateway.common.annotation.YunChargeCommand;
-import com.sailfish.gateway.common.enums.MessageDirection;
-
 /**
  * 0x92 远程重启
  *
  * @author sailfish
  */
-@YunChargeCommand(
-        frameType = (byte) 0x92,
-        direction = MessageDirection.DOWNSTREAM,
-        description = "远程重启",
-        needReply = true
-)
 public class RemoteReboot {
 
     private String pileCode;

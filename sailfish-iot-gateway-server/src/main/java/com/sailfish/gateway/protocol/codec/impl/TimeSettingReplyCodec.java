@@ -1,19 +1,18 @@
 package com.sailfish.gateway.protocol.codec.impl;
 
+import com.sailfish.gateway.common.annotation.MessageCodec;
 import com.sailfish.gateway.common.utils.BCDUtil;
 import com.sailfish.gateway.common.utils.CP56Time2aUtil;
 import com.sailfish.gateway.protocol.codec.IMessageBodyCodec;
-import com.sailfish.gateway.protocol.dto.upstream_ack.TimeSettingReply;
+import com.sailfish.gateway.protocol.dto.downstream_ack.TimeSettingReply;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
-import com.sailfish.gateway.common.annotation.YunChargeCommand;
-import com.sailfish.gateway.common.enums.MessageDirection;
 
 @Component
-@YunChargeCommand(frameType = 0x55, direction = MessageDirection.UPSTREAM_REPLY)
+@MessageCodec(frameType = 0x55)
 public class TimeSettingReplyCodec implements IMessageBodyCodec<TimeSettingReply> {
     @Override
     public TimeSettingReply decode(ByteBuf bodyBuffer) {

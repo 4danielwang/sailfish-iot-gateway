@@ -1,33 +1,32 @@
 package com.sailfish.gateway.protocol.dto.upstream_ack;
 
-import com.sailfish.gateway.common.annotation.YunChargeCommand;
-import com.sailfish.gateway.common.enums.MessageDirection;
-
 /**
- * 0x57 计费模型设置应答
+ * 0x02 登录认证应答
  *
  * @author sailfish
  */
-@YunChargeCommand(
-        frameType = 0x57,
-        direction = MessageDirection.UPSTREAM_REPLY,
-        description = "计费模型设置应答"
-)
-public class BillingModelSettingReply {
+public class LoginAuthResponse {
 
+    /**
+     * 桩编码 (BCD码 7字节，不足7位补0)
+     */
     private String pileCode;
+
+    /**
+     * 结果 (BIN码 1字节)
+     * 0x00：成功，0x01：失败
+     */
     private byte result;
 
-    public BillingModelSettingReply() {
+    public LoginAuthResponse() {
     }
 
-    public BillingModelSettingReply(String pileCode, byte result) {
+    public LoginAuthResponse(String pileCode, byte result) {
         this.pileCode = pileCode;
         this.result = result;
     }
 
     // Getters and Setters
-
     public String getPileCode() {
         return pileCode;
     }
@@ -46,7 +45,7 @@ public class BillingModelSettingReply {
 
     @Override
     public String toString() {
-        return "BillingModelSettingReply{" +
+        return "LoginAuthResponse{" +
                 "pileCode='" + pileCode + '\'' +
                 ", result=" + result +
                 '}';

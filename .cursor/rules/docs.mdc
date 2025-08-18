@@ -1,0 +1,7 @@
+---
+description:
+globs:
+alwaysApply: false
+---
+
+在实现类/函数/接口的时候，加上合适的注释，言简意骇

@@ -1,8 +1,5 @@
 package com.sailfish.gateway.protocol.dto.downstream;
 
-import com.sailfish.gateway.common.annotation.YunChargeCommand;
-import com.sailfish.gateway.common.enums.MessageDirection;
-
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -11,12 +8,6 @@ import java.util.List;
  *
  * @author sailfish
  */
-@YunChargeCommand(
-        frameType = 0x58,
-        direction = MessageDirection.DOWNSTREAM,
-        description = "计费模型设置",
-        needReply = true
-)
 public class BillingModelSetting {
 
     private String pileCode;

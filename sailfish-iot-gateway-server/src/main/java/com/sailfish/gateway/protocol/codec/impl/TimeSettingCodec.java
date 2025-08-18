@@ -1,5 +1,6 @@
 package com.sailfish.gateway.protocol.codec.impl;
 
+import com.sailfish.gateway.common.annotation.MessageCodec;
 import com.sailfish.gateway.common.utils.BCDUtil;
 import com.sailfish.gateway.common.utils.CP56Time2aUtil;
 import com.sailfish.gateway.protocol.codec.IMessageBodyCodec;
@@ -9,11 +10,9 @@ import io.netty.buffer.Unpooled;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
-import com.sailfish.gateway.common.annotation.YunChargeCommand;
-import com.sailfish.gateway.common.enums.MessageDirection;
 
 @Component
-@YunChargeCommand(frameType = 0x56, direction = MessageDirection.DOWNSTREAM)
+@MessageCodec(frameType = 0x56)
 public class TimeSettingCodec implements IMessageBodyCodec<TimeSetting> {
     @Override
     public TimeSetting decode(ByteBuf bodyBuffer) {

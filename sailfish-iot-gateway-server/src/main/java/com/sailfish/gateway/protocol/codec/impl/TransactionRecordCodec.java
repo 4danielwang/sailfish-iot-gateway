@@ -1,6 +1,6 @@
 package com.sailfish.gateway.protocol.codec.impl;
 
-import com.sailfish.gateway.common.annotation.YunChargeCommand;
+import com.sailfish.gateway.common.annotation.MessageCodec;
 import com.sailfish.gateway.common.utils.BCDUtil;
 import com.sailfish.gateway.common.utils.CP56Time2aUtil;
 import com.sailfish.gateway.protocol.codec.IMessageBodyCodec;
@@ -11,10 +11,9 @@ import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
-import com.sailfish.gateway.common.enums.MessageDirection;
 
 @Component
-@YunChargeCommand(frameType = 0x3B, direction = MessageDirection.UPSTREAM)
+@MessageCodec(frameType = 0x3B)
 public class TransactionRecordCodec implements IMessageBodyCodec<TransactionRecord> {
     @Override
     public TransactionRecord decode(ByteBuf bodyBuffer) {

@@ -1,18 +1,10 @@
-package com.sailfish.gateway.protocol.dto.upstream_ack;
-
-import com.sailfish.gateway.common.annotation.YunChargeCommand;
-import com.sailfish.gateway.common.enums.MessageDirection;
+package com.sailfish.gateway.protocol.dto.downstream_ack;
 
 /**
  * 0x35 远程停止充电指令应答
  *
  * @author sailfish
  */
-@YunChargeCommand(
-        frameType = 0x35,
-        direction = MessageDirection.UPSTREAM_REPLY,
-        description = "远程停止充电指令应答"
-)
 public class RemoteStopCommandReply {
 
     private String pileCode;

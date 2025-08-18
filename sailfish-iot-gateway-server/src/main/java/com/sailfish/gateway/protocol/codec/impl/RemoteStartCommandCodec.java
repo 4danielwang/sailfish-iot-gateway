@@ -1,5 +1,6 @@
 package com.sailfish.gateway.protocol.codec.impl;
 
+import com.sailfish.gateway.common.annotation.MessageCodec;
 import com.sailfish.gateway.common.utils.BCDUtil;
 import com.sailfish.gateway.protocol.codec.IMessageBodyCodec;
 import com.sailfish.gateway.protocol.dto.downstream.RemoteStartCommand;
@@ -9,11 +10,8 @@ import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 
-import com.sailfish.gateway.common.annotation.YunChargeCommand;
-import com.sailfish.gateway.common.enums.MessageDirection;
-
 @Component
-@YunChargeCommand(frameType = 0x34, direction = MessageDirection.DOWNSTREAM)
+@MessageCodec(frameType = 0x34)
 public class RemoteStartCommandCodec implements IMessageBodyCodec<RemoteStartCommand> {
     @Override
     public RemoteStartCommand decode(ByteBuf bodyBuffer) {

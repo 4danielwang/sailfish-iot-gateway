@@ -1,16 +1,15 @@
 package com.sailfish.gateway.protocol.codec.impl;
 
-import com.sailfish.gateway.common.annotation.YunChargeCommand;
+import com.sailfish.gateway.common.annotation.MessageCodec;
 import com.sailfish.gateway.common.utils.BCDUtil;
 import com.sailfish.gateway.protocol.codec.IMessageBodyCodec;
 import com.sailfish.gateway.protocol.dto.upstream.BillingModelRequest;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import org.springframework.stereotype.Component;
-import com.sailfish.gateway.common.enums.MessageDirection;
 
 @Component
-@YunChargeCommand(frameType = 0x09, direction = MessageDirection.UPSTREAM)
+@MessageCodec(frameType = 0x09)
 public class BillingModelRequestCodec implements IMessageBodyCodec<BillingModelRequest> {
     @Override
     public BillingModelRequest decode(ByteBuf bodyBuffer) {

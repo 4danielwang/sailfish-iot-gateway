@@ -9,7 +9,7 @@ import io.netty.buffer.ByteBufUtil;
  * @since 2025/7/9 10:04
  */
 public class BCDUtil {
-    
+
     private static final String HEX = "0123456789ABCDEF";
 
     /**
@@ -21,7 +21,7 @@ public class BCDUtil {
     public static byte[] longToBcdBytes(long num) {
         int digits = 0;
         long temp = num;
-        
+
         // 处理0的特殊情况
         if (temp == 0) {
             digits = 1;
@@ -31,10 +31,10 @@ public class BCDUtil {
                 temp /= 10;
             }
         }
-        
+
         int byteLen = digits % 2 == 0 ? digits / 2 : (digits + 1) / 2;
         byte[] bcd = new byte[byteLen];
-        
+
         for (int i = 0; i < digits; i++) {
             byte tmp = (byte) (num % 10);
             if (i % 2 == 0) {
@@ -44,14 +44,14 @@ public class BCDUtil {
             }
             num /= 10;
         }
-        
+
         // 反转字节数组
         for (int i = 0; i < byteLen / 2; i++) {
             byte tmp = bcd[i];
             bcd[i] = bcd[byteLen - i - 1];
             bcd[byteLen - i - 1] = tmp;
         }
-        
+
         return bcd;
     }
 
@@ -62,7 +62,7 @@ public class BCDUtil {
      * @return long
      */
     public static long bcdBytesToLong(byte[] bcd) {
-        return Long.parseLong(toString(bcd));
+        return Long.parseLong(BCDUtil.toString(bcd));
     }
 
     /**
@@ -104,22 +104,9 @@ public class BCDUtil {
      * @return BCD字节数组
      */
     public static byte[] numStrToBcdBytes(String str) {
-        // 若为奇数，补0为偶
-        if ((str.length() & 0x1) == 1) {
-            str = "0" + str;
-        }
-        
-        byte[] ret = new byte[str.length() / 2];
-        byte[] bs = str.getBytes();
-        
-        for (int i = 0; i < ret.length; i++) {
-            byte high = ascII2Bcd(bs[2 * i]);
-            byte low = ascII2Bcd(bs[2 * i + 1]);
-            ret[i] = (byte) ((high << 4) | low);
-        }
-        
-        return ret;
+        return stringToBcdBytes(str, str.length() / 2);
     }
+
 
     /**
      * ASCII转BCD
@@ -146,6 +133,11 @@ public class BCDUtil {
         return ((bcd & 0xF0) >>> 4) * 10 + (bcd & 0x0F);
     }
 
+    public static byte intToBcdByte(int val) {
+        return (byte) (((val / 10) << 4) | (val % 10));
+    }
+
+
     /**
      * char to byte
      *
@@ -166,12 +158,12 @@ public class BCDUtil {
         int len = (hex.length() / 2);
         byte[] result = new byte[len];
         char[] cr = hex.toCharArray();
-        
+
         for (int i = 0; i < len; i++) {
             int pos = i * 2;
             result[i] = (byte) (charToByte(cr[pos]) << 4 | charToByte(cr[pos + 1]));
         }
-        
+
         return result;
     }
 
@@ -203,10 +195,64 @@ public class BCDUtil {
         if (source.length >= targetLength) {
             return source;
         }
-        
+
         byte[] result = new byte[targetLength];
         System.arraycopy(source, 0, result, 0, source.length);
         return result;
+    }
+
+    /**
+     * BCD字节数组 转 字符串
+     *
+     * @param bcd byte[]
+     * @return String
+     */
+    public static String bcdBytesToString(byte[] bcd) {
+        StringBuilder sb = new StringBuilder();
+        for (byte b : bcd) {
+            sb.append(bcdByteToString(b));
+        }
+        return sb.toString();
+    }
+
+    /**
+     * 单个字节BCD 转 数字字符串
+     */
+    public static String bcdByteToString(byte bcd) {
+        byte high = (byte) ((bcd & 0xF0) >> 4);
+        byte low = (byte) (bcd & 0x0F);
+        return "" + high + low;
+    }
+
+
+    /**
+     * 字符串 转 BCD字节数组
+     *
+     * @param str    数字字符串
+     * @param length 期望的字节数组长度，不足时在前面补0x00
+     * @return BCD字节数组
+     */
+    public static byte[] stringToBcdBytes(String str, int length) {
+        if (str == null) {
+            str = "";
+        }
+        int len = str.length();
+        if (len % 2 != 0) {
+            str = "0" + str;
+            len++;
+        }
+        if (len / 2 > length) {
+            throw new IllegalArgumentException("String length is too long for BCD encoding with specified length");
+        }
+        byte[] bcd = new byte[length];
+        byte[] strBytes = str.getBytes();
+        int bcdIndex = length - len / 2;
+        for (int i = 0; i < len; i += 2) {
+            byte high = (byte) (strBytes[i] - '0');
+            byte low = (byte) (strBytes[i + 1] - '0');
+            bcd[bcdIndex++] = (byte) ((high << 4) | low);
+        }
+        return bcd;
     }
 
     public static void main(String[] args) {

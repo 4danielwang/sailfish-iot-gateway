@@ -1,8 +1,5 @@
 package com.sailfish.gateway.protocol.dto.downstream;
 
-import com.sailfish.gateway.common.annotation.YunChargeCommand;
-import com.sailfish.gateway.common.enums.MessageDirection;
-
 import java.math.BigDecimal;
 
 /**
@@ -10,12 +7,6 @@ import java.math.BigDecimal;
  *
  * @author sailfish
  */
-@YunChargeCommand(
-        frameType = 0x34,
-        direction = MessageDirection.DOWNSTREAM,
-        description = "远程启动充电指令",
-        needReply = true
-)
 public class RemoteStartCommand {
 
     private String transactionNo;

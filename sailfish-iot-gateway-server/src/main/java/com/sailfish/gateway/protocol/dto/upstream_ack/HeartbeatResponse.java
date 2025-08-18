@@ -1,20 +1,11 @@
-package com.sailfish.gateway.protocol.dto.downstream_ack;
+package com.sailfish.gateway.protocol.dto.upstream_ack;
 
-import com.sailfish.gateway.common.annotation.YunChargeCommand;
-import com.sailfish.gateway.common.enums.MessageDirection;
-
-import java.time.LocalDateTime;
 
 /**
  * 0x04 心跳应答
  *
  * @author sailfish
  */
-@YunChargeCommand(
-        frameType = 0x04,
-        direction = MessageDirection.DOWNSTREAM_REPLY,
-        description = "心跳应答"
-)
 public class HeartbeatResponse {
 
     private String pileCode;

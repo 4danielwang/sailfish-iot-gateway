@@ -1,8 +1,5 @@
 package com.sailfish.gateway.protocol.dto.upstream;
 
-import com.sailfish.gateway.common.annotation.YunChargeCommand;
-import com.sailfish.gateway.common.enums.MessageDirection;
-
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
@@ -11,12 +8,6 @@ import java.time.LocalDateTime;
  *
  * @author sailfish
  */
-@YunChargeCommand(
-        frameType = 0x3B,
-        direction = MessageDirection.UPSTREAM,
-        description = "交易记录",
-        needReply = true
-)
 public class TransactionRecord {
 
     private String transactionNo;

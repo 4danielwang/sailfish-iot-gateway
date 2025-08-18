@@ -1,5 +1,6 @@
 package com.sailfish.gateway.protocol.codec.impl;
 
+import com.sailfish.gateway.common.annotation.MessageCodec;
 import com.sailfish.gateway.common.utils.BCDUtil;
 import com.sailfish.gateway.protocol.codec.IMessageBodyCodec;
 import com.sailfish.gateway.protocol.dto.upstream.LoginAuthRequest;
@@ -9,11 +10,9 @@ import org.springframework.stereotype.Component;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
-import com.sailfish.gateway.common.annotation.YunChargeCommand;
-import com.sailfish.gateway.common.enums.MessageDirection;
 
 @Component
-@YunChargeCommand(frameType = 0x01, direction = MessageDirection.UPSTREAM)
+@MessageCodec(frameType = 0x01)
 public class LoginAuthRequestCodec implements IMessageBodyCodec<LoginAuthRequest> {
     @Override
     public LoginAuthRequest decode(ByteBuf bodyBuffer) {

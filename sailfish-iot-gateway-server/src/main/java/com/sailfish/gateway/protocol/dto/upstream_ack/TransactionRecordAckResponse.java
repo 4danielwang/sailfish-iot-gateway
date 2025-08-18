@@ -1,18 +1,11 @@
-package com.sailfish.gateway.protocol.dto.downstream_ack;
+package com.sailfish.gateway.protocol.dto.upstream_ack;
 
-import com.sailfish.gateway.common.annotation.YunChargeCommand;
-import com.sailfish.gateway.common.enums.MessageDirection;
 
 /**
  * 0x40 交易记录确认
  *
  * @author sailfish
  */
-@YunChargeCommand(
-        frameType = 0x40,
-        direction = MessageDirection.DOWNSTREAM_REPLY,
-        description = "交易记录确认"
-)
 public class TransactionRecordAckResponse {
 
     private String transactionNo;
