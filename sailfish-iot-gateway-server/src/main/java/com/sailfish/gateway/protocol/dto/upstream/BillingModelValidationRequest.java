@@ -1,10 +1,15 @@
 package com.sailfish.gateway.protocol.dto.upstream;
 
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
 /**
  * 0x05 计费模型验证请求
  *
  * @author sailfish
  */
+@Data
+@NoArgsConstructor
 public class BillingModelValidationRequest {
 
     /**
@@ -17,36 +22,8 @@ public class BillingModelValidationRequest {
      */
     private String billingModelNo;
 
-
-    public BillingModelValidationRequest() {
-    }
-
     public BillingModelValidationRequest(String pileCode, String billingModelNo) {
         this.pileCode = pileCode;
         this.billingModelNo = billingModelNo;
-    }
-
-    public String getPileCode() {
-        return pileCode;
-    }
-
-    public void setPileCode(String pileCode) {
-        this.pileCode = pileCode;
-    }
-
-    public String getBillingModelNo() {
-        return billingModelNo;
-    }
-
-    public void setBillingModelNo(String billingModelNo) {
-        this.billingModelNo = billingModelNo;
-    }
-
-    @Override
-    public String toString() {
-        return "BillingModelValidationRequest{" +
-                "pileCode='" + pileCode + '\'' +
-                ", billingModelNo='" + billingModelNo + '\'' +
-                '}';
     }
 }

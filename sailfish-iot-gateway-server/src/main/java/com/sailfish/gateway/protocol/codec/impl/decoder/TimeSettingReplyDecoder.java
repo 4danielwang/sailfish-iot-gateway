@@ -4,7 +4,7 @@ import com.sailfish.gateway.common.annotation.MessageCodec;
 import com.sailfish.gateway.common.utils.BCDUtil;
 import com.sailfish.gateway.common.utils.CP56Time2aUtil;
 import com.sailfish.gateway.protocol.codec.IMessageDecoder;
-import com.sailfish.gateway.protocol.dto.downstream_ack.TimeSettingReply;
+import com.sailfish.gateway.protocol.dto.upstream.TimeSettingReply;
 import io.netty.buffer.ByteBuf;
 import org.springframework.stereotype.Component;
 

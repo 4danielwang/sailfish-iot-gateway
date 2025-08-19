@@ -1,10 +1,15 @@
 package com.sailfish.gateway.protocol.dto.upstream;
 
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
 /**
  * 0x03 心跳上报
  *
  * @author sailfish
  */
+@Data
+@NoArgsConstructor
 public class HeartbeatRequest {
 
     /**
@@ -22,46 +27,9 @@ public class HeartbeatRequest {
      */
     private byte gunStatus;
 
-
-    public HeartbeatRequest() {
-    }
-
     public HeartbeatRequest(String pileCode, byte gunNo, byte gunStatus) {
         this.pileCode = pileCode;
         this.gunNo = gunNo;
         this.gunStatus = gunStatus;
-    }
-
-    public String getPileCode() {
-        return pileCode;
-    }
-
-    public void setPileCode(String pileCode) {
-        this.pileCode = pileCode;
-    }
-
-    public byte getGunNo() {
-        return gunNo;
-    }
-
-    public void setGunNo(byte gunNo) {
-        this.gunNo = gunNo;
-    }
-
-    public byte getGunStatus() {
-        return gunStatus;
-    }
-
-    public void setGunStatus(byte gunStatus) {
-        this.gunStatus = gunStatus;
-    }
-
-    @Override
-    public String toString() {
-        return "HeartbeatRequest{" +
-                "pileCode='" + pileCode + '\'' +
-                ", gunNo=" + gunNo +
-                ", gunStatus=" + gunStatus +
-                '}';
     }
 }

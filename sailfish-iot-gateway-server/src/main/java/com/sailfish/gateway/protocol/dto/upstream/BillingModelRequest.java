@@ -1,11 +1,16 @@
 package com.sailfish.gateway.protocol.dto.upstream;
 
 
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
 /**
  * 0x09 计费模型请求
  *
  * @author sailfish
  */
+@Data
+@NoArgsConstructor
 public class BillingModelRequest {
 
     /**
@@ -13,25 +18,7 @@ public class BillingModelRequest {
      */
     private String pileCode;
 
-    public BillingModelRequest() {
-    }
-
     public BillingModelRequest(String pileCode) {
         this.pileCode = pileCode;
-    }
-
-    public String getPileCode() {
-        return pileCode;
-    }
-
-    public void setPileCode(String pileCode) {
-        this.pileCode = pileCode;
-    }
-
-    @Override
-    public String toString() {
-        return "BillingModelRequest{" +
-                "pileCode='" + pileCode + '\'' +
-                '}';
     }
 }

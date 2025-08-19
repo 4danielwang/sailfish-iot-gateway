@@ -3,7 +3,7 @@ package com.sailfish.gateway.protocol.codec.impl.decoder;
 import com.sailfish.gateway.common.annotation.MessageCodec;
 import com.sailfish.gateway.common.utils.BCDUtil;
 import com.sailfish.gateway.protocol.codec.IMessageDecoder;
-import com.sailfish.gateway.protocol.dto.downstream_ack.RemoteUpdateReply;
+import com.sailfish.gateway.protocol.dto.upstream.RemoteUpdateReply;
 import io.netty.buffer.ByteBuf;
 import org.springframework.stereotype.Component;
 

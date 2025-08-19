@@ -9,7 +9,7 @@ import com.sailfish.gateway.session.Session;
  * @author sailfish
  * @date 2024-07-31
  */
-public interface ICommandHandler<T> {
+public interface IUpstreamCommandHandler<T> {
 
     /**
      * 处理具体的业务指令

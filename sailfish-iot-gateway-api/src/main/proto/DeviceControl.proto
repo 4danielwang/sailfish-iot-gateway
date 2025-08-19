@@ -1,0 +1,80 @@
+syntax = "proto3";
+
+package com.sailfish.gateway.dubbo.dto;
+
+option java_multiple_files = true;
+option java_package = "com.sailfish.gateway.dubbo.dto";
+option java_outer_classname = "DeviceControlProto";
+
+import "google/protobuf/any.proto";
+
+service DeviceControlService {
+  rpc sendDownstreamCommand(DownstreamMessage) returns (CommandResponse);
+}
+
+message DownstreamMessage {
+  string deviceId = 1;
+  CommandType commandType = 2;
+  google.protobuf.Any commandBody = 3;
+}
+
+message CommandResponse {
+  int32 code = 1;
+  string message = 2;
+}
+
+enum CommandType {
+  REMOTE_START_CHARGE = 0;
+  REMOTE_STOP_CHARGE = 1;
+  TIME_SETTING = 2;
+  BILLING_MODEL_SETTING = 3;
+  REMOTE_REBOOT = 4;
+  REMOTE_UPDATE = 5;
+}
+
+message RemoteStartChargeRequest {
+  string transaction_no = 1;
+  int32 gun_no = 2;
+  string logical_card_no = 3;
+  int64 physical_card_no = 4;
+  double account_balance = 5;
+}
+
+message RemoteStopChargeRequest {
+  int32 gun_no = 1;
+}
+
+message TimeSettingRequest {
+  int64 timestamp = 1;
+}
+
+message BillingModelSettingRequest {
+  string billing_model_no = 1;
+  double tip_electricity_rate = 2;
+  double peak_electricity_rate = 3;
+  double flat_electricity_rate = 4;
+  double valley_electricity_rate = 5;
+  double tip_service_rate = 6;
+  double peak_service_rate = 7;
+  double flat_service_rate = 8;
+  double valley_service_rate = 9;
+  int32 loss_ratio = 10;
+  // 48个时段的费率号 (0:尖, 1:峰, 2:平, 3:谷)
+  repeated int32 time_slot_rates = 11;
+}
+
+message RemoteRebootRequest {
+  int32 control = 1;
+}
+
+message RemoteUpdateRequest {
+  int32 pile_type = 1;
+  int32 pile_power = 2;
+  string server_address = 3;
+  int32 server_port = 4;
+  string username = 5;
+  string password = 6;
+  string file_path = 7;
+  int32 control = 8;
+  int32 download_timeout = 9;
+}

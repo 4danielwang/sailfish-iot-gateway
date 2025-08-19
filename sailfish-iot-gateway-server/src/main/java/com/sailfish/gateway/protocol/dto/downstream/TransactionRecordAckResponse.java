@@ -1,4 +1,4 @@
-package com.sailfish.gateway.protocol.dto.upstream_ack;
+package com.sailfish.gateway.protocol.dto.downstream;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -16,5 +16,4 @@ public class TransactionRecordAckResponse {
 
     private String transactionNo;
     private byte ackResult;
-
 }

@@ -3,7 +3,7 @@ package com.sailfish.gateway.protocol.codec.impl.encoder;
 import com.sailfish.gateway.common.annotation.MessageCodec;
 import com.sailfish.gateway.common.utils.BCDUtil;
 import com.sailfish.gateway.protocol.codec.IMessageEncoder;
-import com.sailfish.gateway.protocol.dto.upstream_ack.HeartbeatResponse;
+import com.sailfish.gateway.protocol.dto.downstream.HeartbeatResponse;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import org.springframework.stereotype.Component;

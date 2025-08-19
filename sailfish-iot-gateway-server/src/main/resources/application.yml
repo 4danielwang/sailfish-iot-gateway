@@ -38,9 +38,10 @@ dubbo:
   application:
     name: ${spring.application.name}
   registry:
+    register-mode: instance
     address: nacos://localhost:8848
   protocol:
-    name: dubbo
+    name: tri
     port: 20880
   scan:
     base-packages: com.sailfish.gateway.adapter.in.dubbo
@@ -69,7 +70,8 @@ gateway:
   kafka:
     topics:
       upstream-data: UPSTREAM_DATA_TOPIC
-      device-reply: DEVICE_REPLY_TOPIC
+      downstream-topic: DOWNSTREAM_DATA_TOPIC
+
 
 # 监控配置
 management:

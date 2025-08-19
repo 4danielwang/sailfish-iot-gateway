@@ -1,7 +1,7 @@
 package com.sailfish.gateway.protocol.handler;
 
 import com.sailfish.gateway.biz.CommandHandlerFactory;
-import com.sailfish.gateway.biz.ICommandHandler;
+import com.sailfish.gateway.biz.IUpstreamCommandHandler;
 import com.sailfish.gateway.common.Constants;
 import com.sailfish.gateway.protocol.dto.YunChargeMessage;
 import com.sailfish.gateway.session.Session;
@@ -15,7 +15,6 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
 
 
 @Slf4j
@@ -50,7 +49,7 @@ public class BizHandler extends SimpleChannelInboundHandler<YunChargeMessage> {
             return;
         }
 
-        ICommandHandler handler = commandHandlerFactory.getHandler(frameType);
+        IUpstreamCommandHandler handler = commandHandlerFactory.getUpstreamHandler(frameType);
         if (handler == null) {
             log.error("No handler found for frameType: 0x{}", Integer.toHexString(frameType));
             return;

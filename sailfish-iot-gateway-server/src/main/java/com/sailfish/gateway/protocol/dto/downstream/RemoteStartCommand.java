@@ -1,5 +1,8 @@
 package com.sailfish.gateway.protocol.dto.downstream;
 
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
 import java.math.BigDecimal;
 
 /**
@@ -7,6 +10,8 @@ import java.math.BigDecimal;
  *
  * @author sailfish
  */
+@Data
+@NoArgsConstructor
 public class RemoteStartCommand {
 
     private String transactionNo;
@@ -15,9 +20,6 @@ public class RemoteStartCommand {
     private String logicalCardNo;
     private long physicalCardNo;
     private BigDecimal accountBalance;
-
-    public RemoteStartCommand() {
-    }
 
     public RemoteStartCommand(String transactionNo, String pileCode, byte gunNo, String logicalCardNo, long physicalCardNo, BigDecimal accountBalance) {
         this.transactionNo = transactionNo;
@@ -28,65 +30,4 @@ public class RemoteStartCommand {
         this.accountBalance = accountBalance;
     }
 
-    // Getters and Setters
-
-    public String getTransactionNo() {
-        return transactionNo;
-    }
-
-    public void setTransactionNo(String transactionNo) {
-        this.transactionNo = transactionNo;
-    }
-
-    public String getPileCode() {
-        return pileCode;
-    }
-
-    public void setPileCode(String pileCode) {
-        this.pileCode = pileCode;
-    }
-
-    public byte getGunNo() {
-        return gunNo;
-    }
-
-    public void setGunNo(byte gunNo) {
-        this.gunNo = gunNo;
-    }
-
-    public String getLogicalCardNo() {
-        return logicalCardNo;
-    }
-
-    public void setLogicalCardNo(String logicalCardNo) {
-        this.logicalCardNo = logicalCardNo;
-    }
-
-    public long getPhysicalCardNo() {
-        return physicalCardNo;
-    }
-
-    public void setPhysicalCardNo(long physicalCardNo) {
-        this.physicalCardNo = physicalCardNo;
-    }
-
-    public BigDecimal getAccountBalance() {
-        return accountBalance;
-    }
-
-    public void setAccountBalance(BigDecimal accountBalance) {
-        this.accountBalance = accountBalance;
-    }
-
-    @Override
-    public String toString() {
-        return "RemoteStartCommand{" +
-                "transactionNo='" + transactionNo + '\'' +
-                ", pileCode='" + pileCode + '\'' +
-                ", gunNo=" + gunNo +
-                ", logicalCardNo='" + logicalCardNo + '\'' +
-                ", physicalCardNo=" + physicalCardNo +
-                ", accountBalance=" + accountBalance +
-                '}';
-    }
 }

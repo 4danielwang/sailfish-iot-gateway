@@ -12,6 +12,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
+ * 统一指令处理器工厂
+ *
  * @author sailfish
  * @date 2024-07-31
  */
@@ -22,31 +24,49 @@ public class CommandHandlerFactory {
     @Autowired
     private ApplicationContext applicationContext;
 
-    private final Map<String, ICommandHandler> handlerMap = new HashMap<>();
+    private final Map<Byte, IUpstreamCommandHandler> upstreamHandlerMap = new HashMap<>();
+    private final Map<Byte, IDownstreamCommandHandler<?>> downstreamHandlerMap = new HashMap<>();
+
 
     @PostConstruct
     public void init() {
         Map<String, Object> beans = applicationContext.getBeansWithAnnotation(CommandHandler.class);
         for (Object bean : beans.values()) {
-            if (bean instanceof ICommandHandler) {
-                CommandHandler annotation = bean.getClass().getAnnotation(CommandHandler.class);
-                byte frameType = annotation.frameType();
-                String key = generateKey(frameType);
-                if (handlerMap.containsKey(key)) {
-                    log.warn("Duplicate handler for frameType: {}", String.format("0x%02X", frameType));
-                }
-                handlerMap.put(key, (ICommandHandler) bean);
-                log.info("Registered handler for frameType: {}, handler: {}", String.format("0x%02X", frameType), bean.getClass().getSimpleName());
+            CommandHandler annotation = bean.getClass().getAnnotation(CommandHandler.class);
+            byte frameType = annotation.frameType();
+            MessageDirection direction = annotation.direction();
+
+            switch (direction) {
+                case UPSTREAM:
+                    if (bean instanceof IUpstreamCommandHandler) {
+                        if (upstreamHandlerMap.containsKey(frameType)) {
+                            log.warn("Duplicate UPSTREAM handler for frameType: {}", String.format("0x%02X", frameType));
+                        }
+                        upstreamHandlerMap.put(frameType, (IUpstreamCommandHandler) bean);
+                        log.info("Registered UPSTREAM handler for frameType: {}, handler: {}", String.format("0x%02X", frameType), bean.getClass().getSimpleName());
+                    }
+                    break;
+                case DOWNSTREAM:
+                    if (bean instanceof IDownstreamCommandHandler) {
+                        if (downstreamHandlerMap.containsKey(frameType)) {
+                            log.warn("Duplicate DOWNSTREAM handler for frameType: {}", String.format("0x%02X", frameType));
+                        }
+                        downstreamHandlerMap.put(frameType, (IDownstreamCommandHandler<?>) bean);
+                        log.info("Registered DOWNSTREAM handler for frameType: {}, handler: {}", String.format("0x%02X", frameType), bean.getClass().getSimpleName());
+                    }
+                    break;
+                default:
+                    log.warn("Unsupported direction '{}' for handler {}", direction, bean.getClass().getSimpleName());
+                    break;
             }
         }
     }
 
-    public ICommandHandler getHandler(byte frameType) {
-        String key = generateKey(frameType);
-        return handlerMap.get(key);
+    public IUpstreamCommandHandler getUpstreamHandler(byte frameType) {
+        return upstreamHandlerMap.get(frameType);
     }
 
-    private String generateKey(byte frameType) {
-        return String.format("%d", frameType);
+    public IDownstreamCommandHandler getDownstreamHandler(byte frameType) {
+        return downstreamHandlerMap.get(frameType);
     }
 }
