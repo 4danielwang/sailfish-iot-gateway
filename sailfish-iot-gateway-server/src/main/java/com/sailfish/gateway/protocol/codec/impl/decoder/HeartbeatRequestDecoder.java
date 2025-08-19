@@ -1,16 +1,15 @@
-package com.sailfish.gateway.protocol.codec.impl;
+package com.sailfish.gateway.protocol.codec.impl.decoder;
 
 import com.sailfish.gateway.common.annotation.MessageCodec;
 import com.sailfish.gateway.common.utils.BCDUtil;
-import com.sailfish.gateway.protocol.codec.IMessageBodyCodec;
+import com.sailfish.gateway.protocol.codec.IMessageDecoder;
 import com.sailfish.gateway.protocol.dto.upstream.HeartbeatRequest;
 import io.netty.buffer.ByteBuf;
-import io.netty.buffer.Unpooled;
 import org.springframework.stereotype.Component;
 
 @Component
 @MessageCodec(frameType = 0x03)
-public class HeartbeatRequestCodec implements IMessageBodyCodec<HeartbeatRequest> {
+public class HeartbeatRequestDecoder implements IMessageDecoder<HeartbeatRequest> {
     @Override
     public HeartbeatRequest decode(ByteBuf bodyBuffer) {
         HeartbeatRequest request = new HeartbeatRequest();
@@ -20,14 +19,5 @@ public class HeartbeatRequestCodec implements IMessageBodyCodec<HeartbeatRequest
         request.setGunNo(bodyBuffer.readByte());
         request.setGunStatus(bodyBuffer.readByte());
         return request;
-    }
-
-    @Override
-    public ByteBuf encode(HeartbeatRequest dto) {
-        ByteBuf buffer = Unpooled.buffer();
-        buffer.writeBytes(BCDUtil.stringToBcdBytes(dto.getPileCode(), 7));
-        buffer.writeByte(dto.getGunNo());
-        buffer.writeByte(dto.getGunStatus());
-        return buffer;
     }
 }

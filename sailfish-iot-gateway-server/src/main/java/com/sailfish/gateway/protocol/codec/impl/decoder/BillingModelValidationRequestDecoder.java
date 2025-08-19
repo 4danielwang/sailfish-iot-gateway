@@ -1,16 +1,15 @@
-package com.sailfish.gateway.protocol.codec.impl;
+package com.sailfish.gateway.protocol.codec.impl.decoder;
 
 import com.sailfish.gateway.common.annotation.MessageCodec;
 import com.sailfish.gateway.common.utils.BCDUtil;
-import com.sailfish.gateway.protocol.codec.IMessageBodyCodec;
+import com.sailfish.gateway.protocol.codec.IMessageDecoder;
 import com.sailfish.gateway.protocol.dto.upstream.BillingModelValidationRequest;
 import io.netty.buffer.ByteBuf;
-import io.netty.buffer.Unpooled;
 import org.springframework.stereotype.Component;
 
 @Component
 @MessageCodec(frameType = 0x05)
-public class BillingModelValidationRequestCodec implements IMessageBodyCodec<BillingModelValidationRequest> {
+public class BillingModelValidationRequestDecoder implements IMessageDecoder<BillingModelValidationRequest> {
     @Override
     public BillingModelValidationRequest decode(ByteBuf bodyBuffer) {
         BillingModelValidationRequest request = new BillingModelValidationRequest();
@@ -21,13 +20,5 @@ public class BillingModelValidationRequestCodec implements IMessageBodyCodec<Bil
         bodyBuffer.readBytes(modelNoBytes);
         request.setBillingModelNo(BCDUtil.bcdBytesToString(modelNoBytes));
         return request;
-    }
-
-    @Override
-    public ByteBuf encode(BillingModelValidationRequest dto) {
-        ByteBuf buffer = Unpooled.buffer();
-        buffer.writeBytes(BCDUtil.stringToBcdBytes(dto.getPileCode(), 7));
-        buffer.writeBytes(BCDUtil.stringToBcdBytes(dto.getBillingModelNo(), 2));
-        return buffer;
     }
 }

@@ -46,7 +46,7 @@ public class SessionManager {
     }
 
 
-    public Session login(Channel channel, String deviceId) {
+    public synchronized Session login(Channel channel, String deviceId) {
         // 幂等性处理：如果该设备已经登录，则关闭旧的连接
         if (deviceIdToSessionMap.containsKey(deviceId)) {
             Session oldSession = deviceIdToSessionMap.get(deviceId);
@@ -83,13 +83,15 @@ public class SessionManager {
     public void logout(Channel channel) {
         Session session = channelToSessionMap.get(channel);
         if (session != null) {
+            // 断开连接时重置序列号
+            session.getSequenceNumber().set(0);
             removeSession(session);
             log.info("Device [{}] logged out. Total sessions: {}", session.getDeviceId(), deviceIdToSessionMap.size());
         }
     }
 
 
-    private void removeSession(Session session) {
+    private synchronized void removeSession(Session session) {
         if (session == null) {
             return;
         }

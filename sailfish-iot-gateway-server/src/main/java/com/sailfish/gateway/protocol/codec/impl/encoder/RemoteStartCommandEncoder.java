@@ -1,8 +1,8 @@
-package com.sailfish.gateway.protocol.codec.impl;
+package com.sailfish.gateway.protocol.codec.impl.encoder;
 
 import com.sailfish.gateway.common.annotation.MessageCodec;
 import com.sailfish.gateway.common.utils.BCDUtil;
-import com.sailfish.gateway.protocol.codec.IMessageBodyCodec;
+import com.sailfish.gateway.protocol.codec.IMessageEncoder;
 import com.sailfish.gateway.protocol.dto.downstream.RemoteStartCommand;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
@@ -12,18 +12,7 @@ import java.math.BigDecimal;
 
 @Component
 @MessageCodec(frameType = 0x34)
-public class RemoteStartCommandCodec implements IMessageBodyCodec<RemoteStartCommand> {
-    @Override
-    public RemoteStartCommand decode(ByteBuf bodyBuffer) {
-        String transactionNo = BCDUtil.bcdBytesToString(readBytes(bodyBuffer, 16));
-        String pileCode = BCDUtil.bcdBytesToString(readBytes(bodyBuffer, 7));
-        byte gunNo = bodyBuffer.readByte();
-        String logicalCardNo = BCDUtil.bcdBytesToString(readBytes(bodyBuffer, 8));
-        long physicalCardNo = bodyBuffer.readLong();
-        BigDecimal accountBalance = new BigDecimal(bodyBuffer.readInt()).divide(new BigDecimal(100));
-        return new RemoteStartCommand(transactionNo, pileCode, gunNo, logicalCardNo, physicalCardNo, accountBalance);
-    }
-
+public class RemoteStartCommandEncoder implements IMessageEncoder<RemoteStartCommand> {
     @Override
     public ByteBuf encode(RemoteStartCommand msg) {
         ByteBuf buffer = Unpooled.buffer();

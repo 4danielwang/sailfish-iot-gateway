@@ -1,8 +1,8 @@
-package com.sailfish.gateway.protocol.codec.impl;
+package com.sailfish.gateway.protocol.codec.impl.encoder;
 
 import com.sailfish.gateway.common.annotation.MessageCodec;
 import com.sailfish.gateway.common.utils.BCDUtil;
-import com.sailfish.gateway.protocol.codec.IMessageBodyCodec;
+import com.sailfish.gateway.protocol.codec.IMessageEncoder;
 import com.sailfish.gateway.protocol.dto.downstream.RemoteReboot;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
@@ -10,19 +10,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 @MessageCodec(frameType = (byte) 0x92)
-public class RemoteRebootCodec implements IMessageBodyCodec<RemoteReboot> {
-
-    @Override
-    public RemoteReboot decode(ByteBuf bodyBuffer) {
-        byte[] pileCodeBytes = new byte[7];
-        bodyBuffer.readBytes(pileCodeBytes);
-        String pileCode = BCDUtil.bcdBytesToString(pileCodeBytes);
-
-        byte control = bodyBuffer.readByte();
-
-        return new RemoteReboot(pileCode, control);
-    }
-
+public class RemoteRebootEncoder implements IMessageEncoder<RemoteReboot> {
     @Override
     public ByteBuf encode(RemoteReboot msg) {
         ByteBuf buffer = Unpooled.buffer();

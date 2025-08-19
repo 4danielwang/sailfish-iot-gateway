@@ -48,16 +48,17 @@ public class Session {
 
     /**
      * 获取下一个序列号,溢出后归 0
+     * 序列号使用short类型(0-65535)
      *
      * @return 序列号
      */
-    public int getNextSequence() {
-        int nextValue = sequenceNumber.getAndIncrement();
-        if (nextValue > 65535) {
+    public short getNextSequence() {
+        int currentValue = sequenceNumber.getAndIncrement();
+        if (currentValue >= 65535) {
             sequenceNumber.set(0);
             return 0;
         }
-        return nextValue;
+        return (short) currentValue;
     }
 
     public void updateHeartbeatTime() {

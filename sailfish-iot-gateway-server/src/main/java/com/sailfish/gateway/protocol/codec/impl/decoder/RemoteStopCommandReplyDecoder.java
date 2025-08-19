@@ -1,16 +1,15 @@
-package com.sailfish.gateway.protocol.codec.impl;
+package com.sailfish.gateway.protocol.codec.impl.decoder;
 
 import com.sailfish.gateway.common.annotation.MessageCodec;
 import com.sailfish.gateway.common.utils.BCDUtil;
-import com.sailfish.gateway.protocol.codec.IMessageBodyCodec;
+import com.sailfish.gateway.protocol.codec.IMessageDecoder;
 import com.sailfish.gateway.protocol.dto.downstream_ack.RemoteStopCommandReply;
 import io.netty.buffer.ByteBuf;
-import io.netty.buffer.Unpooled;
 import org.springframework.stereotype.Component;
 
 @Component
 @MessageCodec(frameType = 0x35)
-public class RemoteStopCommandReplyCodec implements IMessageBodyCodec<RemoteStopCommandReply> {
+public class RemoteStopCommandReplyDecoder implements IMessageDecoder<RemoteStopCommandReply> {
     @Override
     public RemoteStopCommandReply decode(ByteBuf bodyBuffer) {
         String pileCode = BCDUtil.bcdBytesToString(readBytes(bodyBuffer, 7));
@@ -18,16 +17,6 @@ public class RemoteStopCommandReplyCodec implements IMessageBodyCodec<RemoteStop
         byte stopResult = bodyBuffer.readByte();
         byte failReason = bodyBuffer.readByte();
         return new RemoteStopCommandReply(pileCode, gunNo, stopResult, failReason);
-    }
-
-    @Override
-    public ByteBuf encode(RemoteStopCommandReply msg) {
-        ByteBuf buffer = Unpooled.buffer();
-        buffer.writeBytes(BCDUtil.stringToBcdBytes(msg.getPileCode(), 7));
-        buffer.writeByte(BCDUtil.intToBcdByte(msg.getGunNo()));
-        buffer.writeByte(BCDUtil.intToBcdByte(msg.getStopResult()));
-        buffer.writeByte(msg.getFailReason());
-        return buffer;
     }
 
     private byte[] readBytes(ByteBuf buffer, int length) {

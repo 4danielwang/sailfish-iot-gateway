@@ -243,6 +243,7 @@ public class BCDUtil {
         }
         if (len / 2 > length) {
             throw new IllegalArgumentException("String length is too long for BCD encoding with specified length");
+
         }
         byte[] bcd = new byte[length];
         byte[] strBytes = str.getBytes();
@@ -260,3 +261,4 @@ public class BCDUtil {
         System.out.println(ByteBufUtil.hexDump(bytes));
     }
 }
+

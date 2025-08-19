@@ -1,8 +1,8 @@
-package com.sailfish.gateway.protocol.codec.impl;
+package com.sailfish.gateway.protocol.codec.impl.encoder;
 
 import com.sailfish.gateway.common.annotation.MessageCodec;
 import com.sailfish.gateway.common.utils.BCDUtil;
-import com.sailfish.gateway.protocol.codec.IMessageBodyCodec;
+import com.sailfish.gateway.protocol.codec.IMessageEncoder;
 import com.sailfish.gateway.protocol.dto.downstream.RemoteStopCommandRequest;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
@@ -10,18 +10,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 @MessageCodec(frameType = 0x36)
-public class RemoteStopCommandRequestCodec implements IMessageBodyCodec<RemoteStopCommandRequest> {
-
-    @Override
-    public RemoteStopCommandRequest decode(ByteBuf bodyBuffer) {
-        byte[] pileCodeBytes = new byte[7];
-        bodyBuffer.readBytes(pileCodeBytes);
-        String pileCode = BCDUtil.bcdBytesToString(pileCodeBytes);
-
-        byte gunNo = bodyBuffer.readByte();
-
-        return new RemoteStopCommandRequest(pileCode, gunNo);
-    }
+public class RemoteStopCommandRequestEncoder implements IMessageEncoder<RemoteStopCommandRequest> {
 
     @Override
     public ByteBuf encode(RemoteStopCommandRequest msg) {

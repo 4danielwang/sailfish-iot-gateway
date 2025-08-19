@@ -1,8 +1,8 @@
-package com.sailfish.gateway.protocol.codec.impl;
+package com.sailfish.gateway.protocol.codec.impl.encoder;
 
 import com.sailfish.gateway.common.annotation.MessageCodec;
 import com.sailfish.gateway.common.utils.BCDUtil;
-import com.sailfish.gateway.protocol.codec.IMessageBodyCodec;
+import com.sailfish.gateway.protocol.codec.IMessageEncoder;
 import com.sailfish.gateway.protocol.dto.downstream.RemoteUpdate;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
@@ -13,22 +13,7 @@ import java.util.Arrays;
 
 @Component
 @MessageCodec(frameType = (byte) 0x94)
-public class RemoteUpdateCodec implements IMessageBodyCodec<RemoteUpdate> {
-    @Override
-    public RemoteUpdate decode(ByteBuf bodyBuffer) {
-        String pileCode = BCDUtil.bcdBytesToString(readBytes(bodyBuffer, 7));
-        byte pileType = bodyBuffer.readByte();
-        int pilePower = bodyBuffer.readShort();
-        String serverAddress = new String(readBytes(bodyBuffer, 16), StandardCharsets.US_ASCII).trim();
-        int serverPort = bodyBuffer.readShort();
-        String username = new String(readBytes(bodyBuffer, 16), StandardCharsets.US_ASCII).trim();
-        String password = new String(readBytes(bodyBuffer, 16), StandardCharsets.US_ASCII).trim();
-        String filePath = new String(readBytes(bodyBuffer, 32), StandardCharsets.US_ASCII).trim();
-        byte control = bodyBuffer.readByte();
-        byte downloadTimeout = bodyBuffer.readByte();
-
-        return new RemoteUpdate(pileCode, pileType, pilePower, serverAddress, serverPort, username, password, filePath, control, downloadTimeout);
-    }
+public class RemoteUpdateEncoder implements IMessageEncoder<RemoteUpdate> {
 
     @Override
     public ByteBuf encode(RemoteUpdate msg) {

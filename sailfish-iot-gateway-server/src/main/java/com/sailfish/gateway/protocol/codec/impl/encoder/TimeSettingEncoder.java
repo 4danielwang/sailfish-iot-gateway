@@ -1,25 +1,17 @@
-package com.sailfish.gateway.protocol.codec.impl;
+package com.sailfish.gateway.protocol.codec.impl.encoder;
 
 import com.sailfish.gateway.common.annotation.MessageCodec;
 import com.sailfish.gateway.common.utils.BCDUtil;
 import com.sailfish.gateway.common.utils.CP56Time2aUtil;
-import com.sailfish.gateway.protocol.codec.IMessageBodyCodec;
+import com.sailfish.gateway.protocol.codec.IMessageEncoder;
 import com.sailfish.gateway.protocol.dto.downstream.TimeSetting;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import org.springframework.stereotype.Component;
 
-import java.time.LocalDateTime;
-
 @Component
 @MessageCodec(frameType = 0x56)
-public class TimeSettingCodec implements IMessageBodyCodec<TimeSetting> {
-    @Override
-    public TimeSetting decode(ByteBuf bodyBuffer) {
-        String pileCode = BCDUtil.bcdBytesToString(readBytes(bodyBuffer, 7));
-        LocalDateTime currentTime = CP56Time2aUtil.decode(readBytes(bodyBuffer, 7));
-        return new TimeSetting(pileCode, currentTime);
-    }
+public class TimeSettingEncoder implements IMessageEncoder<TimeSetting> {
 
     @Override
     public ByteBuf encode(TimeSetting msg) {

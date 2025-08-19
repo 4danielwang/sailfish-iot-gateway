@@ -1,32 +1,23 @@
-package com.sailfish.gateway.protocol.codec.impl;
+package com.sailfish.gateway.protocol.codec.impl.decoder;
 
 import com.sailfish.gateway.common.annotation.MessageCodec;
 import com.sailfish.gateway.common.utils.BCDUtil;
 import com.sailfish.gateway.common.utils.CP56Time2aUtil;
-import com.sailfish.gateway.protocol.codec.IMessageBodyCodec;
+import com.sailfish.gateway.protocol.codec.IMessageDecoder;
 import com.sailfish.gateway.protocol.dto.downstream_ack.TimeSettingReply;
 import io.netty.buffer.ByteBuf;
-import io.netty.buffer.Unpooled;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 
 @Component
 @MessageCodec(frameType = 0x55)
-public class TimeSettingReplyCodec implements IMessageBodyCodec<TimeSettingReply> {
+public class TimeSettingReplyDecoder implements IMessageDecoder<TimeSettingReply> {
     @Override
     public TimeSettingReply decode(ByteBuf bodyBuffer) {
         String pileCode = BCDUtil.bcdBytesToString(readBytes(bodyBuffer, 7));
         LocalDateTime currentTime = CP56Time2aUtil.decode(readBytes(bodyBuffer, 7));
         return new TimeSettingReply(pileCode, currentTime);
-    }
-
-    @Override
-    public ByteBuf encode(TimeSettingReply msg) {
-        ByteBuf buffer = Unpooled.buffer();
-        buffer.writeBytes(BCDUtil.stringToBcdBytes(msg.getPileCode(), 7));
-        buffer.writeBytes(CP56Time2aUtil.encode(msg.getCurrentTime()));
-        return buffer;
     }
 
     private byte[] readBytes(ByteBuf buffer, int length) {

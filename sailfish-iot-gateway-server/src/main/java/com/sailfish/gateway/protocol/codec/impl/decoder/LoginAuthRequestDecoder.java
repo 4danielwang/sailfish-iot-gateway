@@ -1,19 +1,17 @@
-package com.sailfish.gateway.protocol.codec.impl;
+package com.sailfish.gateway.protocol.codec.impl.decoder;
 
 import com.sailfish.gateway.common.annotation.MessageCodec;
 import com.sailfish.gateway.common.utils.BCDUtil;
-import com.sailfish.gateway.protocol.codec.IMessageBodyCodec;
+import com.sailfish.gateway.protocol.codec.IMessageDecoder;
 import com.sailfish.gateway.protocol.dto.upstream.LoginAuthRequest;
 import io.netty.buffer.ByteBuf;
-import io.netty.buffer.Unpooled;
 import org.springframework.stereotype.Component;
 
 import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
 
 @Component
 @MessageCodec(frameType = 0x01)
-public class LoginAuthRequestCodec implements IMessageBodyCodec<LoginAuthRequest> {
+public class LoginAuthRequestDecoder implements IMessageDecoder<LoginAuthRequest> {
     @Override
     public LoginAuthRequest decode(ByteBuf bodyBuffer) {
         LoginAuthRequest request = new LoginAuthRequest();
@@ -39,26 +37,5 @@ public class LoginAuthRequestCodec implements IMessageBodyCodec<LoginAuthRequest
         request.setOperatorType(bodyBuffer.readByte());
 
         return request;
-    }
-
-    @Override
-    public ByteBuf encode(LoginAuthRequest dto) {
-        ByteBuf buffer = Unpooled.buffer();
-
-        buffer.writeBytes(BCDUtil.stringToBcdBytes(dto.getPileCode(), 7));
-        buffer.writeByte(dto.getPileType());
-        buffer.writeByte(dto.getGunNumber());
-        buffer.writeByte(dto.getProtocolVersion());
-
-        byte[] programVersionBytes = new byte[8];
-        byte[] dtoProgramVersionBytes = dto.getProgramVersion().getBytes(StandardCharsets.US_ASCII);
-        System.arraycopy(dtoProgramVersionBytes, 0, programVersionBytes, 0, Math.min(dtoProgramVersionBytes.length, 8));
-        buffer.writeBytes(programVersionBytes);
-
-        buffer.writeByte(dto.getNetworkLinkType());
-        buffer.writeBytes(BCDUtil.stringToBcdBytes(dto.getSimCardNumber(), 10));
-        buffer.writeByte(dto.getOperatorType());
-
-        return buffer;
     }
 }

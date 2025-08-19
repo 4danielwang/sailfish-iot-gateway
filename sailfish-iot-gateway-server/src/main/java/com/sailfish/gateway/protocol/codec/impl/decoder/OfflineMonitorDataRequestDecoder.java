@@ -1,18 +1,17 @@
-package com.sailfish.gateway.protocol.codec.impl;
+package com.sailfish.gateway.protocol.codec.impl.decoder;
 
 import com.sailfish.gateway.common.annotation.MessageCodec;
 import com.sailfish.gateway.common.utils.BCDUtil;
-import com.sailfish.gateway.protocol.codec.IMessageBodyCodec;
+import com.sailfish.gateway.protocol.codec.IMessageDecoder;
 import com.sailfish.gateway.protocol.dto.upstream.OfflineMonitorDataRequest;
 import io.netty.buffer.ByteBuf;
-import io.netty.buffer.Unpooled;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 
 @Component
 @MessageCodec(frameType = 0x13)
-public class OfflineMonitorDataRequestCodec implements IMessageBodyCodec<OfflineMonitorDataRequest> {
+public class OfflineMonitorDataRequestDecoder implements IMessageDecoder<OfflineMonitorDataRequest> {
     @Override
     public OfflineMonitorDataRequest decode(ByteBuf bodyBuffer) {
         OfflineMonitorDataRequest request = new OfflineMonitorDataRequest();
@@ -41,27 +40,4 @@ public class OfflineMonitorDataRequestCodec implements IMessageBodyCodec<Offline
         return request;
     }
 
-    @Override
-    public ByteBuf encode(OfflineMonitorDataRequest dto) {
-        ByteBuf buffer = Unpooled.buffer();
-        buffer.writeBytes(BCDUtil.stringToBcdBytes(dto.getTransactionNo(), 16));
-        buffer.writeBytes(BCDUtil.stringToBcdBytes(dto.getPileCode(), 7));
-        buffer.writeByte(dto.getGunNo());
-        buffer.writeByte(dto.getStatus());
-        buffer.writeByte(dto.getGunPosition());
-        buffer.writeByte(dto.getGunPlug());
-        buffer.writeShort(dto.getOutputVoltage().multiply(BigDecimal.TEN).intValue());
-        buffer.writeShort(dto.getOutputCurrent().multiply(BigDecimal.TEN).intValue());
-        buffer.writeByte(dto.getGunLineTemperature() + 50);
-        buffer.writeLong(dto.getGunLineCode());
-        buffer.writeByte(dto.getSoc());
-        buffer.writeByte(dto.getBatteryMaxTemperature() + 50);
-        buffer.writeShort(dto.getAccumulatedChargingTime());
-        buffer.writeShort(dto.getRemainingTime());
-        buffer.writeInt(dto.getChargedEnergy().multiply(BigDecimal.valueOf(10000)).intValue());
-        buffer.writeInt(dto.getLossChargedEnergy().multiply(BigDecimal.valueOf(10000)).intValue());
-        buffer.writeInt(dto.getChargedAmount().multiply(BigDecimal.valueOf(10000)).intValue());
-        buffer.writeShort(dto.getHardwareFault());
-        return buffer;
-    }
 }

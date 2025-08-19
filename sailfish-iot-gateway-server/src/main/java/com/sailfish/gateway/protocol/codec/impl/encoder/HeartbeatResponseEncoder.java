@@ -1,8 +1,8 @@
-package com.sailfish.gateway.protocol.codec.impl;
+package com.sailfish.gateway.protocol.codec.impl.encoder;
 
 import com.sailfish.gateway.common.annotation.MessageCodec;
 import com.sailfish.gateway.common.utils.BCDUtil;
-import com.sailfish.gateway.protocol.codec.IMessageBodyCodec;
+import com.sailfish.gateway.protocol.codec.IMessageEncoder;
 import com.sailfish.gateway.protocol.dto.upstream_ack.HeartbeatResponse;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
@@ -10,17 +10,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 @MessageCodec(frameType = 0x04)
-public class HeartbeatResponseCodec implements IMessageBodyCodec<HeartbeatResponse> {
-    @Override
-    public HeartbeatResponse decode(ByteBuf bodyBuffer) {
-        HeartbeatResponse response = new HeartbeatResponse();
-        byte[] pileCodeBytes = new byte[7];
-        bodyBuffer.readBytes(pileCodeBytes);
-        response.setPileCode(BCDUtil.bcdBytesToString(pileCodeBytes));
-        response.setGunNo(bodyBuffer.readByte());
-        response.setHeartbeatAck(bodyBuffer.readByte());
-        return response;
-    }
+public class HeartbeatResponseEncoder implements IMessageEncoder<HeartbeatResponse> {
 
     @Override
     public ByteBuf encode(HeartbeatResponse dto) {

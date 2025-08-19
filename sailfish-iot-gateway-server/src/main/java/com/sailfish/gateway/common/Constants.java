@@ -122,6 +122,12 @@ public final class Constants {
      * Kafka相关常量
      */
     public static final class Kafka {
+        /** 上行业务数据Topic */
+        public static final String UPSTREAM_DATA_TOPIC = "sailfish-iot-upstream-data";
+
+        /** 下行响应Topic前缀 */
+        public static final String DOWNSTREAM_REPLY_TOPIC_PREFIX = "sailfish-iot-downstream-reply-";
+
         /** reply_to字段名 */
         public static final String REPLY_TO_HEADER = "reply_to";
 

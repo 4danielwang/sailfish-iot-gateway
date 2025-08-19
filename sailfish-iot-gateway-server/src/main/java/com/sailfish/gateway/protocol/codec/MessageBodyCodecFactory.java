@@ -7,7 +7,6 @@ import org.springframework.stereotype.Component;
 
 import javax.annotation.PostConstruct;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 @Component
@@ -16,23 +15,31 @@ public class MessageBodyCodecFactory {
     @Autowired
     private ApplicationContext applicationContext;
 
-    private final Map<Byte, IMessageBodyCodec<?>> codecMap = new HashMap<>();
+    private final Map<Byte, IMessageEncoder<?>> encoderMap = new HashMap<>();
+    private final Map<Byte, IMessageDecoder<?>> decoderMap = new HashMap<>();
 
     @PostConstruct
     public void init() {
         Map<String, Object> beans = applicationContext.getBeansWithAnnotation(MessageCodec.class);
         for (Object bean : beans.values()) {
-            if (bean instanceof IMessageBodyCodec) {
-                IMessageBodyCodec codec = (IMessageBodyCodec) bean;
-                MessageCodec annotation = bean.getClass().getAnnotation(MessageCodec.class);
-                if (annotation != null) {
-                    codecMap.put(annotation.frameType(), codec);
+            MessageCodec annotation = bean.getClass().getAnnotation(MessageCodec.class);
+            if (annotation != null) {
+                if (bean instanceof IMessageEncoder) {
+                    encoderMap.put(annotation.frameType(), (IMessageEncoder<?>) bean);
+                }
+                if (bean instanceof IMessageDecoder) {
+                    decoderMap.put(annotation.frameType(), (IMessageDecoder<?>) bean);
                 }
             }
         }
     }
 
-    public IMessageBodyCodec<?> getCodec(byte frameType) {
-        return codecMap.get(frameType);
+    public IMessageEncoder<?> getEncoder(byte frameType) {
+        return encoderMap.get(frameType);
+    }
+
+    public IMessageDecoder<?> getDecoder(byte frameType) {
+        return decoderMap.get(frameType);
     }
 }
+

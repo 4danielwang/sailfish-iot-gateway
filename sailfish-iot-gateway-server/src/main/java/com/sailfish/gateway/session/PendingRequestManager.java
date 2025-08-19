@@ -31,7 +31,7 @@ public class PendingRequestManager {
      * @param timeoutSec  超时时间（秒）
      * @param <T>         响应类型
      */
-    public <T> void addRequest(String deviceId, int sequenceId, CompletableFuture<T> future, long timeoutSec) {
+    public <T> void addRequest(String deviceId, short sequenceId, CompletableFuture<T> future, long timeoutSec) {
         String key = generateKey(deviceId, sequenceId);
         pendingRequests.put(key, future);
 
@@ -56,7 +56,7 @@ public class PendingRequestManager {
      * @param <T>        响应类型
      */
     @SuppressWarnings("unchecked")
-    public <T> void completeRequest(String deviceId, int sequenceId, T response) {
+    public <T> void completeRequest(String deviceId, short sequenceId, T response) {
         String key = generateKey(deviceId, sequenceId);
         CompletableFuture<T> future = (CompletableFuture<T>) pendingRequests.remove(key);
         if (future != null) {
@@ -74,7 +74,7 @@ public class PendingRequestManager {
      * @param sequenceId  序列号
      * @param throwable   异常
      */
-    public void completeExceptionally(String deviceId, int sequenceId, Throwable throwable) {
+    public void completeExceptionally(String deviceId, short sequenceId, Throwable throwable) {
         String key = generateKey(deviceId, sequenceId);
         CompletableFuture<?> future = pendingRequests.remove(key);
         if (future != null) {
@@ -92,14 +92,14 @@ public class PendingRequestManager {
      * @param sequenceId 序列号
      * @return 是否存在
      */
-    public boolean hasPendingRequest(String deviceId, int sequenceId) {
+    public boolean hasPendingRequest(String deviceId, short sequenceId) {
         return pendingRequests.containsKey(generateKey(deviceId, sequenceId));
     }
 
     /**
      * 生成请求的唯一Key
      */
-    private String generateKey(String deviceId, int sequenceId) {
+    private String generateKey(String deviceId, short sequenceId) {
         return deviceId + "_" + sequenceId;
     }
 

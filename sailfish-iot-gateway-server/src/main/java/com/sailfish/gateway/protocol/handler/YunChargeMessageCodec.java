@@ -2,7 +2,8 @@ package com.sailfish.gateway.protocol.handler;
 
 import com.sailfish.gateway.common.Constants;
 import com.sailfish.gateway.common.utils.CrcUtil;
-import com.sailfish.gateway.protocol.codec.IMessageBodyCodec;
+import com.sailfish.gateway.protocol.codec.IMessageDecoder;
+import com.sailfish.gateway.protocol.codec.IMessageEncoder;
 import com.sailfish.gateway.protocol.codec.MessageBodyCodecFactory;
 import com.sailfish.gateway.protocol.dto.YunChargeMessage;
 import io.netty.buffer.ByteBuf;
@@ -26,7 +27,7 @@ public class YunChargeMessageCodec extends ByteToMessageCodec<YunChargeMessage<?
 
     @Override
     protected void encode(ChannelHandlerContext ctx, YunChargeMessage<?> msg, ByteBuf out) throws Exception {
-        IMessageBodyCodec codec = codecFactory.getCodec(msg.getFrameType());
+        IMessageEncoder codec = codecFactory.getEncoder(msg.getFrameType());
         if (codec == null) {
             log.error("Unknown frameType for encoding: {}", msg.getFrameType());
             return;
@@ -130,7 +131,7 @@ public class YunChargeMessageCodec extends ByteToMessageCodec<YunChargeMessage<?
         in.skipBytes(2); // 跳过CRC
 
         // ================== 解码消息体 ==================
-        IMessageBodyCodec<?> codec = codecFactory.getCodec(frameType);
+        IMessageDecoder<?> codec = codecFactory.getDecoder(frameType);
         if (codec == null) {
             log.error("Unknown frameType for decoding: {}", frameType);
             return;
