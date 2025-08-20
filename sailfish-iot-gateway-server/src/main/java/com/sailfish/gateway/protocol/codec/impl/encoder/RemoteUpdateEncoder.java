@@ -16,25 +16,35 @@ import java.util.Arrays;
 public class RemoteUpdateEncoder implements IMessageEncoder<RemoteUpdate> {
 
     @Override
-    public ByteBuf encode(RemoteUpdate msg) {
+    public ByteBuf encode(RemoteUpdate dto) {
+        // 创建缓冲区
         ByteBuf buffer = Unpooled.buffer();
-        buffer.writeBytes(BCDUtil.stringToBcdBytes(msg.getPileCode(), 7));
-        buffer.writeByte(msg.getPileType());
-        buffer.writeShort(msg.getPilePower());
-        buffer.writeBytes(padRight(msg.getServerAddress(), 16));
-        buffer.writeShort(msg.getServerPort());
-        buffer.writeBytes(padRight(msg.getUsername(), 16));
-        buffer.writeBytes(padRight(msg.getPassword(), 16));
-        buffer.writeBytes(padRight(msg.getFilePath(), 32));
-        buffer.writeByte(msg.getControl());
-        buffer.writeByte(msg.getDownloadTimeout());
-        return buffer;
-    }
 
-    private byte[] readBytes(ByteBuf buffer, int length) {
-        byte[] bytes = new byte[length];
-        buffer.readBytes(bytes);
-        return bytes;
+        // 第一步：准备所有需要写入的数据
+        byte[] pileCodeBytes = BCDUtil.stringToBcdBytes(dto.getPileCode(), 7);
+        int pileType = dto.getPileType();
+        int pilePower = dto.getPilePower();
+        byte[] serverAddressBytes = padRight(dto.getUpgradeServerAddress(), 16);
+        int serverPort = dto.getUpgradeServerPort();
+        byte[] usernameBytes = padRight(dto.getUsername(), 16);
+        byte[] passwordBytes = padRight(dto.getPassword(), 16);
+        byte[] filePathBytes = padRight(dto.getFilePath(), 32);
+        int executeControl = dto.getExecuteControl();
+        int downloadTimeout = dto.getDownloadTimeout();
+
+        // 第二步：按照协议顺序写入数据
+        buffer.writeBytes(pileCodeBytes);
+        buffer.writeByte(pileType);
+        buffer.writeShort(pilePower);
+        buffer.writeBytes(serverAddressBytes);
+        buffer.writeShort(serverPort);
+        buffer.writeBytes(usernameBytes);
+        buffer.writeBytes(passwordBytes);
+        buffer.writeBytes(filePathBytes);
+        buffer.writeByte(executeControl);
+        buffer.writeByte(downloadTimeout);
+
+        return buffer;
     }
 
     private byte[] padRight(String s, int n) {

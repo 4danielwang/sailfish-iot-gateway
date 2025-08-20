@@ -12,11 +12,13 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class RemoteStopCommandRequest {
 
+    /**
+     * 桩编号 BCD 码 7 不足 7 位补 0
+     */
     private String pileCode;
-    private byte gunNo;
 
-    public RemoteStopCommandRequest(String pileCode, byte gunNo) {
-        this.pileCode = pileCode;
-        this.gunNo = gunNo;
-    }
+    /**
+     * 枪号 BCD 码 1
+     */
+    private Integer gunNo;
 }

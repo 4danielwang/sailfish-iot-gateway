@@ -12,11 +12,13 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class RemoteUpdateReply {
 
+    /**
+     * 桩编号 BCD 码 7
+     */
     private String pileCode;
-    private byte updateStatus;
 
-    public RemoteUpdateReply(String pileCode, byte updateStatus) {
-        this.pileCode = pileCode;
-        this.updateStatus = updateStatus;
-    }
+    /**
+     * 升级状态 BIN 码 1 0x00-成功 0x01-编号错误 0x02-程序与桩型号不符 0x03-下载更新文件超时
+     */
+    private Integer updateStatus;
 }

@@ -13,12 +13,12 @@ import lombok.NoArgsConstructor;
 public class BillingModelValidationRequest {
 
     /**
-     * 桩编号 (BCD 码 7字节)
+     * 桩编号 BCD 码 7 不足 7 位补 0
      */
     private String pileCode;
 
     /**
-     * 计费模型编号 (BCD 码 2字节)
+     * 计费模型编号 BCD 码 2 首次连接到平台时置零
      */
     private String billingModelNo;
 

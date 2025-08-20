@@ -12,17 +12,25 @@ import org.springframework.stereotype.Component;
 public class RemoteStartCommandReplyDecoder implements IMessageDecoder<RemoteStartCommandReply> {
     @Override
     public RemoteStartCommandReply decode(ByteBuf bodyBuffer) {
-        String transactionNo = BCDUtil.bcdBytesToString(readBytes(bodyBuffer, 16));
-        String pileCode = BCDUtil.bcdBytesToString(readBytes(bodyBuffer, 7));
-        byte gunNo = bodyBuffer.readByte();
-        byte startResult = bodyBuffer.readByte();
-        byte failReason = bodyBuffer.readByte();
-        return new RemoteStartCommandReply(transactionNo, pileCode, gunNo, startResult, failReason);
-    }
+        // 第一步：从ByteBuf中读取所有原始数据
+        byte[] transactionNoBytes = new byte[16];
+        bodyBuffer.readBytes(transactionNoBytes);
+        byte[] pileCodeBytes = new byte[7];
+        bodyBuffer.readBytes(pileCodeBytes);
+        byte[] gunNoBytes = new byte[1];
+        bodyBuffer.readBytes(gunNoBytes);
+        byte[] startResultBytes = new byte[1];
+        bodyBuffer.readBytes(startResultBytes);
+        int failureReason = bodyBuffer.readUnsignedByte();
 
-    private byte[] readBytes(ByteBuf buffer, int length) {
-        byte[] bytes = new byte[length];
-        buffer.readBytes(bytes);
-        return bytes;
+        // 第二步：创建对象并设置属性（数据格式转换）
+        RemoteStartCommandReply reply = new RemoteStartCommandReply();
+        reply.setTransactionNo(BCDUtil.bcdBytesToString(transactionNoBytes));
+        reply.setPileCode(BCDUtil.bcdBytesToString(pileCodeBytes));
+        reply.setGunNo(Integer.parseInt(BCDUtil.bcdBytesToString(gunNoBytes)));
+        reply.setStartResult(Integer.parseInt(BCDUtil.bcdBytesToString(startResultBytes)));
+        reply.setFailureReason(failureReason);
+
+        return reply;
     }
 }

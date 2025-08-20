@@ -61,14 +61,14 @@ public class Session {
         return (short) currentValue;
     }
 
-    public void updateHeartbeatTime() {
+    public void updateLastHeartbeatTime() {
         this.lastHeartbeatTime = LocalDateTime.now();
     }
 
     public void markAsAuthenticated(String deviceId) {
         this.deviceId = deviceId;
         this.isAuthenticated = true;
-        updateHeartbeatTime();
+        updateLastHeartbeatTime();
     }
 
     public void close() {

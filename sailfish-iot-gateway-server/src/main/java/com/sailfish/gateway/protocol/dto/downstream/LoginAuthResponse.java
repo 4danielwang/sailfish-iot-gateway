@@ -13,17 +13,18 @@ import lombok.NoArgsConstructor;
 public class LoginAuthResponse {
 
     /**
-     * 桩编码 (BCD码 7字节，不足7位补0)
+     * 桩编码 BCD 码 7 不足 7 位补 0
      */
     private String pileCode;
 
     /**
-     * 结果 (BIN码 1字节)
-     * 0x00：成功，0x01：失败
+     * 登录结果 BIN 码 1 
+     * 0x00：登录成功 
+     * 0x01：登录失败
      */
-    private byte result;
+    private Integer result;
 
-    public LoginAuthResponse(String pileCode, byte result) {
+    public LoginAuthResponse(String pileCode, Integer result) {
         this.pileCode = pileCode;
         this.result = result;
     }

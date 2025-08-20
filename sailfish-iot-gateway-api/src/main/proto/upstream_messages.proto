@@ -1,0 +1,137 @@
+syntax = "proto3";
+
+package com.sailfish.gateway.kafka.message.upstream;
+
+import "google/protobuf/timestamp.proto";
+
+option java_package = "com.sailfish.gateway.kafka.message.upstream";
+option java_outer_classname = "Upstream";
+
+
+// 登录认证请求 (0x01)
+message LoginAuthRequest {
+  string pileCode = 1; // 桩编码
+  int32 pileType = 2; // 桩类型
+  int32 gunNumber = 3; // 枪口数量
+  int32 protocolVersion = 4; // 协议版本
+  string programVersion = 5; // 程序版本
+  int32 networkLinkType = 6; // 网络类型
+  string simCardNumber = 7; // SIM卡号
+  int32 operatorType = 8; // 运营商
+}
+
+// 心跳请求 (0x03)
+message HeartbeatRequest {
+  string pileCode = 1; // 桩编码
+  int32 gunNo = 2; // 枪号
+  int32 gunStatus = 3; // 枪状态
+}
+
+// 计费模型验证请求 (0x05)
+message BillingModelValidationRequest {
+  string pileCode = 1; // 桩编码
+  string billingModelNo = 2; // 计费模型编号
+}
+
+// 计费模型请求 (0x09)
+message BillingModelRequest {
+  string pileCode = 1; // 桩编码
+}
+
+// 离线监测数据 (0x13)
+message OfflineMonitorDataRequest {
+  string transactionNo = 1; // 交易流水号
+  string pileCode = 2; // 桩编码
+  int32 gunNo = 3; // 枪号
+  int32 status = 4; // 状态
+  int32 gunIsInPlace = 5; // 枪是否归位
+  int32 gunIsPlugged = 6; // 是否插枪
+  double outputVoltage = 7; // 输出电压
+  double outputCurrent = 8; // 输出电流
+  int32 gunTemperature = 9; // 枪线温度
+  int64 gunCode = 10; // 枪线编码
+  int32 soc = 11; // SOC
+  int32 batteryMaxTemperature = 12; // 电池组最高温度
+  int32 chargingTime = 13; // 累计充电时间
+  int32 remainingTime = 14; // 剩余时间
+  double chargingEnergy = 15; // 充电度数
+  double lossChargingEnergy = 16; // 计损充电度数
+  double chargedAmount = 17; // 已充金额
+  int32 hardwareFault = 18; // 硬件故障
+}
+
+// 远程开机回复 (0x33)
+message RemoteStartCommandReply {
+  string transactionNo = 1; // 交易流水号
+  string pileCode = 2; // 桩编码
+  int32 gunNo = 3; // 枪号
+  int32 startResult = 4; // 启动结果
+  int32 failureReason = 5; // 失败原因
+}
+
+// 远程停机回复 (0x35)
+message RemoteStopCommandReply {
+  string pileCode = 1; // 桩编码
+  int32 gunNo = 2; // 枪号
+  int32 stopResult = 3; // 停止结果
+  int32 failureReason = 4; // 失败原因
+}
+
+// 交易记录 (0x3B)
+message TransactionRecord {
+  string transactionNo = 1; // 交易流水号
+  string pileCode = 2; // 桩编码
+  int32 gunNo = 3; // 枪号
+  google.protobuf.Timestamp startTime = 4; // 开始时间
+  google.protobuf.Timestamp endTime = 5; // 结束时间
+  double tipPrice = 6; // 尖单价
+  double tipEnergy = 7; // 尖电量
+  double lossTipEnergy = 8; // 计损尖电量
+  double tipAmount = 9; // 尖金额
+  double peakPrice = 10; // 峰单价
+  double peakEnergy = 11; // 峰电量
+  double lossPeakEnergy = 12; // 计损峰电量
+  double peakAmount = 13; // 峰金额
+  double flatPrice = 14; // 平单价
+  double flatEnergy = 15; // 平电量
+  double lossFlatEnergy = 16; // 计损平电量
+  double flatAmount = 17; // 平金额
+  double valleyPrice = 18; // 谷单价
+  double valleyEnergy = 19; // 谷电量
+  double lossValleyEnergy = 20; // 计损谷电量
+  double valleyAmount = 21; // 谷金额
+  double meterStartValue = 22; // 电表总起值
+  double meterEndValue = 23; // 电表总止值
+  double totalEnergy = 24; // 总电量
+  double lossTotalEnergy = 25; // 计损总电量
+  double totalAmount = 26; // 消费金额
+  string vinCode = 27; // 车辆VIN
+  int32 transactionFlag = 28; // 交易标识
+  google.protobuf.Timestamp transactionTime = 29; // 交易时间
+  int32 stopReason = 30; // 停止原因
+  int64 physicalCardNo = 31; // 物理卡号
+}
+
+// 对时设置回复 (0x55)
+message TimeSettingReply {
+  string pileCode = 1; // 桩编码
+  google.protobuf.Timestamp currentTime = 2; // 当前时间
+}
+
+// 计费模型设置回复 (0x57)
+message BillingModelSettingReply {
+  string pileCode = 1; // 桩编码
+  int32 settingResult = 2; // 设置结果
+}
+
+// 远程重启回复 (0x91)
+message RemoteRebootReply {
+  string pileCode = 1; // 桩编码
+  int32 settingResult = 2; // 设置结果
+}
+
+// 远程更新回复 (0x93)
+message RemoteUpdateReply {
+  string pileCode = 1; // 桩编码
+  int32 updateStatus = 2; // 升级状态
+}

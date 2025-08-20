@@ -14,29 +14,38 @@ import java.math.BigDecimal;
 @MessageCodec(frameType = 0x58)
 public class BillingModelSettingEncoder implements IMessageEncoder<BillingModelSetting> {
     @Override
-    public ByteBuf encode(BillingModelSetting msg) {
+    public ByteBuf encode(BillingModelSetting dto) {
+        // 创建缓冲区
         ByteBuf buffer = Unpooled.buffer();
-        buffer.writeBytes(BCDUtil.stringToBcdBytes(msg.getPileCode(), 7));
-        buffer.writeBytes(BCDUtil.stringToBcdBytes(msg.getBillingModelNo(), 2));
-        buffer.writeInt(msg.getTipElectricityRate().multiply(new BigDecimal(100000)).intValue());
-        buffer.writeInt(msg.getTipServiceRate().multiply(new BigDecimal(100000)).intValue());
-        buffer.writeInt(msg.getPeakElectricityRate().multiply(new BigDecimal(100000)).intValue());
-        buffer.writeInt(msg.getPeakServiceRate().multiply(new BigDecimal(100000)).intValue());
-        buffer.writeInt(msg.getFlatElectricityRate().multiply(new BigDecimal(100000)).intValue());
-        buffer.writeInt(msg.getFlatServiceRate().multiply(new BigDecimal(100000)).intValue());
-        buffer.writeInt(msg.getValleyElectricityRate().multiply(new BigDecimal(100000)).intValue());
-        buffer.writeInt(msg.getValleyServiceRate().multiply(new BigDecimal(100000)).intValue());
-        buffer.writeByte(msg.getLossRatio());
 
-        for (Byte rate : msg.getTimeSlotRates()) {
+        // 第一步：准备所有需要写入的数据
+        byte[] pileCodeBytes = BCDUtil.stringToBcdBytes(dto.getPileCode(), 7);
+        byte[] modelNoBytes = BCDUtil.stringToBcdBytes(dto.getBillingModelNo(), 2);
+        int tipElectricityRate = dto.getTipElectricityRate().multiply(BigDecimal.valueOf(100000)).intValue();
+        int tipServiceRate = dto.getTipServiceRate().multiply(BigDecimal.valueOf(100000)).intValue();
+        int peakElectricityRate = dto.getPeakElectricityRate().multiply(BigDecimal.valueOf(100000)).intValue();
+        int peakServiceRate = dto.getPeakServiceRate().multiply(BigDecimal.valueOf(100000)).intValue();
+        int flatElectricityRate = dto.getFlatElectricityRate().multiply(BigDecimal.valueOf(100000)).intValue();
+        int flatServiceRate = dto.getFlatServiceRate().multiply(BigDecimal.valueOf(100000)).intValue();
+        int valleyElectricityRate = dto.getValleyElectricityRate().multiply(BigDecimal.valueOf(100000)).intValue();
+        int valleyServiceRate = dto.getValleyServiceRate().multiply(BigDecimal.valueOf(100000)).intValue();
+        int lossRatio = dto.getLossRatio();
+
+        // 第二步：按照协议顺序写入数据
+        buffer.writeBytes(pileCodeBytes);
+        buffer.writeBytes(modelNoBytes);
+        buffer.writeInt(tipElectricityRate);
+        buffer.writeInt(tipServiceRate);
+        buffer.writeInt(peakElectricityRate);
+        buffer.writeInt(peakServiceRate);
+        buffer.writeInt(flatElectricityRate);
+        buffer.writeInt(flatServiceRate);
+        buffer.writeInt(valleyElectricityRate);
+        buffer.writeInt(valleyServiceRate);
+        buffer.writeByte(lossRatio);
+        for (Integer rate : dto.getTimeSlotRates()) {
             buffer.writeByte(rate);
         }
         return buffer;
-    }
-
-    private byte[] readBytes(ByteBuf buffer, int length) {
-        byte[] bytes = new byte[length];
-        buffer.readBytes(bytes);
-        return bytes;
     }
 }

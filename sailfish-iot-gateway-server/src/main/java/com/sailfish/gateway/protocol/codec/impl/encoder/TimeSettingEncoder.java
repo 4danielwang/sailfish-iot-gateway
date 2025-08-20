@@ -14,16 +14,18 @@ import org.springframework.stereotype.Component;
 public class TimeSettingEncoder implements IMessageEncoder<TimeSetting> {
 
     @Override
-    public ByteBuf encode(TimeSetting msg) {
+    public ByteBuf encode(TimeSetting dto) {
+        // 创建缓冲区
         ByteBuf buffer = Unpooled.buffer();
-        buffer.writeBytes(BCDUtil.stringToBcdBytes(msg.getPileCode(), 7));
-        buffer.writeBytes(CP56Time2aUtil.encode(msg.getCurrentTime()));
-        return buffer;
-    }
 
-    private byte[] readBytes(ByteBuf buffer, int length) {
-        byte[] bytes = new byte[length];
-        buffer.readBytes(bytes);
-        return bytes;
+        // 第一步：准备所有需要写入的数据
+        byte[] pileCodeBytes = BCDUtil.stringToBcdBytes(dto.getPileCode(), 7);
+        byte[] timeBytes = CP56Time2aUtil.encode(dto.getCurrentTime());
+
+        // 第二步：按照协议顺序写入数据
+        buffer.writeBytes(pileCodeBytes);
+        buffer.writeBytes(timeBytes);
+
+        return buffer;
     }
 }

@@ -14,20 +14,26 @@ import java.math.BigDecimal;
 @MessageCodec(frameType = 0x34)
 public class RemoteStartCommandEncoder implements IMessageEncoder<RemoteStartCommand> {
     @Override
-    public ByteBuf encode(RemoteStartCommand msg) {
+    public ByteBuf encode(RemoteStartCommand dto) {
+        // 创建缓冲区
         ByteBuf buffer = Unpooled.buffer();
-        buffer.writeBytes(BCDUtil.stringToBcdBytes(msg.getTransactionNo(), 16));
-        buffer.writeBytes(BCDUtil.stringToBcdBytes(msg.getPileCode(), 7));
-        buffer.writeByte(BCDUtil.intToBcdByte(msg.getGunNo()));
-        buffer.writeBytes(BCDUtil.stringToBcdBytes(msg.getLogicalCardNo(), 8));
-        buffer.writeLong(msg.getPhysicalCardNo());
-        buffer.writeInt(msg.getAccountBalance().multiply(new BigDecimal(100)).intValue());
-        return buffer;
-    }
 
-    private byte[] readBytes(ByteBuf buffer, int length) {
-        byte[] bytes = new byte[length];
-        buffer.readBytes(bytes);
-        return bytes;
+        // 第一步：准备所有需要写入的数据
+        byte[] transactionNoBytes = BCDUtil.stringToBcdBytes(dto.getTransactionNo(), 16);
+        byte[] pileCodeBytes = BCDUtil.stringToBcdBytes(dto.getPileCode(), 7);
+        byte[] gunNoBytes = BCDUtil.stringToBcdBytes(String.valueOf(dto.getGunNo()), 1);
+        byte[] logicalCardNoBytes = BCDUtil.stringToBcdBytes(dto.getLogicalCardNo(), 8);
+        long physicalCardNo = Long.parseLong(dto.getPhysicalCardNo());
+        int accountBalance = dto.getAccountBalance().multiply(new BigDecimal(100)).intValue();
+
+        // 第二步：按照协议顺序写入数据
+        buffer.writeBytes(transactionNoBytes);
+        buffer.writeBytes(pileCodeBytes);
+        buffer.writeBytes(gunNoBytes);
+        buffer.writeBytes(logicalCardNoBytes);
+        buffer.writeLong(physicalCardNo);
+        buffer.writeInt(accountBalance);
+
+        return buffer;
     }
 }

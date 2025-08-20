@@ -18,64 +18,79 @@ public class TransactionRecordDecoder implements IMessageDecoder<TransactionReco
 
     @Override
     public TransactionRecord decode(ByteBuf body) {
-        TransactionRecord record = new TransactionRecord();
-
+        // 第一步：从ByteBuf中读取所有原始数据
         byte[] transactionNoBytes = new byte[16];
         body.readBytes(transactionNoBytes);
-        record.setTransactionNo(BCDUtil.bcdBytesToString(transactionNoBytes));
-
         byte[] pileCodeBytes = new byte[7];
         body.readBytes(pileCodeBytes);
-        record.setPileCode(BCDUtil.bcdBytesToString(pileCodeBytes));
-
-        record.setGunNo(body.readByte());
-
+        byte[] gunNoBytes = new byte[1];
+        body.readBytes(gunNoBytes);
         byte[] startTimeBytes = new byte[7];
         body.readBytes(startTimeBytes);
-        record.setStartTime(CP56Time2aUtil.decode(startTimeBytes));
-
         byte[] endTimeBytes = new byte[7];
         body.readBytes(endTimeBytes);
-        record.setEndTime(CP56Time2aUtil.decode(endTimeBytes));
-
-        record.setTipPrice(BigDecimal.valueOf(body.readInt()).divide(BigDecimal.valueOf(10000)));
-        record.setTipEnergy(BigDecimal.valueOf(body.readInt()).divide(BigDecimal.valueOf(10000)));
-        record.setLossTipEnergy(BigDecimal.valueOf(body.readInt()).divide(BigDecimal.valueOf(10000)));
-        record.setTipAmount(BigDecimal.valueOf(body.readInt()).divide(BigDecimal.valueOf(10000)));
-
-        record.setPeakPrice(BigDecimal.valueOf(body.readInt()).divide(BigDecimal.valueOf(100000)));
-        record.setPeakEnergy(BigDecimal.valueOf(body.readInt()).divide(BigDecimal.valueOf(10000)));
-        record.setLossPeakEnergy(BigDecimal.valueOf(body.readInt()).divide(BigDecimal.valueOf(10000)));
-        record.setPeakAmount(BigDecimal.valueOf(body.readInt()).divide(BigDecimal.valueOf(10000)));
-
-        record.setFlatPrice(BigDecimal.valueOf(body.readInt()).divide(BigDecimal.valueOf(100000)));
-        record.setFlatEnergy(BigDecimal.valueOf(body.readInt()).divide(BigDecimal.valueOf(10000)));
-        record.setLossFlatEnergy(BigDecimal.valueOf(body.readInt()).divide(BigDecimal.valueOf(10000)));
-        record.setFlatAmount(BigDecimal.valueOf(body.readInt()).divide(BigDecimal.valueOf(10000)));
-
-        record.setValleyPrice(BigDecimal.valueOf(body.readInt()).divide(BigDecimal.valueOf(10000)));
-        record.setValleyEnergy(BigDecimal.valueOf(body.readInt()).divide(BigDecimal.valueOf(10000)));
-        record.setLossValleyEnergy(BigDecimal.valueOf(body.readInt()).divide(BigDecimal.valueOf(10000)));
-        record.setValleyAmount(BigDecimal.valueOf(body.readInt()).divide(BigDecimal.valueOf(10000)));
-
-        record.setStartMeterReading(BigDecimal.valueOf(body.readInt()).divide(BigDecimal.valueOf(10000)));
-        record.setEndMeterReading(BigDecimal.valueOf(body.readInt()).divide(BigDecimal.valueOf(10000)));
-        record.setTotalEnergy(BigDecimal.valueOf(body.readInt()).divide(BigDecimal.valueOf(10000)));
-        record.setLossTotalEnergy(BigDecimal.valueOf(body.readInt()).divide(BigDecimal.valueOf(10000)));
-        record.setTotalAmount(BigDecimal.valueOf(body.readInt()).divide(BigDecimal.valueOf(10000)));
-
-        byte[] vinBytes = new byte[17];
-        body.readBytes(vinBytes);
-        record.setVin(new String(vinBytes, StandardCharsets.US_ASCII).trim());
-
-        record.setTransactionFlag(body.readByte());
-
+        long tipPriceRaw = body.readUnsignedInt();
+        long tipEnergyRaw = body.readUnsignedInt();
+        long lossTipEnergyRaw = body.readUnsignedInt();
+        long tipAmountRaw = body.readUnsignedInt();
+        long peakPriceRaw = body.readUnsignedInt();
+        long peakEnergyRaw = body.readUnsignedInt();
+        long lossPeakEnergyRaw = body.readUnsignedInt();
+        long peakAmountRaw = body.readUnsignedInt();
+        long flatPriceRaw = body.readUnsignedInt();
+        long flatEnergyRaw = body.readUnsignedInt();
+        long lossFlatEnergyRaw = body.readUnsignedInt();
+        long flatAmountRaw = body.readUnsignedInt();
+        long valleyPriceRaw = body.readUnsignedInt();
+        long valleyEnergyRaw = body.readUnsignedInt();
+        long lossValleyEnergyRaw = body.readUnsignedInt();
+        long valleyAmountRaw = body.readUnsignedInt();
+        long meterStartValueRaw = body.readUnsignedInt();
+        long meterEndValueRaw = body.readUnsignedInt();
+        long totalEnergyRaw = body.readUnsignedInt();
+        long lossTotalEnergyRaw = body.readUnsignedInt();
+        long totalAmountRaw = body.readUnsignedInt();
+        byte[] vinCodeBytes = new byte[17];
+        body.readBytes(vinCodeBytes);
+        int transactionFlag = body.readUnsignedByte();
         byte[] transactionTimeBytes = new byte[7];
         body.readBytes(transactionTimeBytes);
-        record.setTransactionTime(CP56Time2aUtil.decode(transactionTimeBytes));
+        int stopReason = body.readUnsignedByte();
+        long physicalCardNo = body.readLong();
 
-        record.setStopReason(body.readByte());
-        record.setPhysicalCardNo(body.readLong());
+        // 第二步：创建对象并设置属性（数据格式转换）
+        TransactionRecord record = new TransactionRecord();
+        record.setTransactionNo(BCDUtil.bcdBytesToString(transactionNoBytes));
+        record.setPileCode(BCDUtil.bcdBytesToString(pileCodeBytes));
+        record.setGunNo(Integer.parseInt(BCDUtil.bcdBytesToString(gunNoBytes)));
+        record.setStartTime(CP56Time2aUtil.decode(startTimeBytes));
+        record.setEndTime(CP56Time2aUtil.decode(endTimeBytes));
+        record.setTipPrice(BigDecimal.valueOf(tipPriceRaw).divide(BigDecimal.valueOf(10000)));
+        record.setTipEnergy(BigDecimal.valueOf(tipEnergyRaw).divide(BigDecimal.valueOf(10000)));
+        record.setLossTipEnergy(BigDecimal.valueOf(lossTipEnergyRaw).divide(BigDecimal.valueOf(10000)));
+        record.setTipAmount(BigDecimal.valueOf(tipAmountRaw).divide(BigDecimal.valueOf(10000)));
+        record.setPeakPrice(BigDecimal.valueOf(peakPriceRaw).divide(BigDecimal.valueOf(100000)));
+        record.setPeakEnergy(BigDecimal.valueOf(peakEnergyRaw).divide(BigDecimal.valueOf(10000)));
+        record.setLossPeakEnergy(BigDecimal.valueOf(lossPeakEnergyRaw).divide(BigDecimal.valueOf(10000)));
+        record.setPeakAmount(BigDecimal.valueOf(peakAmountRaw).divide(BigDecimal.valueOf(10000)));
+        record.setFlatPrice(BigDecimal.valueOf(flatPriceRaw).divide(BigDecimal.valueOf(100000)));
+        record.setFlatEnergy(BigDecimal.valueOf(flatEnergyRaw).divide(BigDecimal.valueOf(10000)));
+        record.setLossFlatEnergy(BigDecimal.valueOf(lossFlatEnergyRaw).divide(BigDecimal.valueOf(10000)));
+        record.setFlatAmount(BigDecimal.valueOf(flatAmountRaw).divide(BigDecimal.valueOf(10000)));
+        record.setValleyPrice(BigDecimal.valueOf(valleyPriceRaw).divide(BigDecimal.valueOf(10000)));
+        record.setValleyEnergy(BigDecimal.valueOf(valleyEnergyRaw).divide(BigDecimal.valueOf(10000)));
+        record.setLossValleyEnergy(BigDecimal.valueOf(lossValleyEnergyRaw).divide(BigDecimal.valueOf(10000)));
+        record.setValleyAmount(BigDecimal.valueOf(valleyAmountRaw).divide(BigDecimal.valueOf(10000)));
+        record.setMeterStartValue(BigDecimal.valueOf(meterStartValueRaw).divide(BigDecimal.valueOf(10000)));
+        record.setMeterEndValue(BigDecimal.valueOf(meterEndValueRaw).divide(BigDecimal.valueOf(10000)));
+        record.setTotalEnergy(BigDecimal.valueOf(totalEnergyRaw).divide(BigDecimal.valueOf(10000)));
+        record.setLossTotalEnergy(BigDecimal.valueOf(lossTotalEnergyRaw).divide(BigDecimal.valueOf(10000)));
+        record.setTotalAmount(BigDecimal.valueOf(totalAmountRaw).divide(BigDecimal.valueOf(10000)));
+        record.setVinCode(new String(vinCodeBytes, StandardCharsets.US_ASCII).trim());
+        record.setTransactionFlag(transactionFlag);
+        record.setTransactionTime(CP56Time2aUtil.decode(transactionTimeBytes));
+        record.setStopReason(stopReason);
+        record.setPhysicalCardNo(String.valueOf(physicalCardNo));
 
         return record;
     }

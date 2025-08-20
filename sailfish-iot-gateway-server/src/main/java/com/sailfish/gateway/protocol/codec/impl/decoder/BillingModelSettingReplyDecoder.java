@@ -12,14 +12,16 @@ import org.springframework.stereotype.Component;
 public class BillingModelSettingReplyDecoder implements IMessageDecoder<BillingModelSettingReply> {
     @Override
     public BillingModelSettingReply decode(ByteBuf bodyBuffer) {
-        String pileCode = BCDUtil.bcdBytesToString(readBytes(bodyBuffer, 7));
-        byte result = bodyBuffer.readByte();
-        return new BillingModelSettingReply(pileCode, result);
-    }
+        // 第一步：从ByteBuf中读取所有原始数据
+        byte[] pileCodeBytes = new byte[7];
+        bodyBuffer.readBytes(pileCodeBytes);
+        int settingResult = bodyBuffer.readUnsignedByte();
 
-    private byte[] readBytes(ByteBuf buffer, int length) {
-        byte[] bytes = new byte[length];
-        buffer.readBytes(bytes);
-        return bytes;
+        // 第二步：创建对象并设置属性（数据格式转换）
+        BillingModelSettingReply reply = new BillingModelSettingReply();
+        reply.setPileCode(BCDUtil.bcdBytesToString(pileCodeBytes));
+        reply.setSettingResult(settingResult);
+
+        return reply;
     }
 }

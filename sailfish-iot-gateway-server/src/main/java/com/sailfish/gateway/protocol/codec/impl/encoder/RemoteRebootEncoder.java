@@ -12,10 +12,18 @@ import org.springframework.stereotype.Component;
 @MessageCodec(frameType = (byte) 0x92)
 public class RemoteRebootEncoder implements IMessageEncoder<RemoteReboot> {
     @Override
-    public ByteBuf encode(RemoteReboot msg) {
+    public ByteBuf encode(RemoteReboot dto) {
+        // 创建缓冲区
         ByteBuf buffer = Unpooled.buffer();
-        buffer.writeBytes(BCDUtil.stringToBcdBytes(msg.getPileCode(), 7));
-        buffer.writeByte(msg.getControl());
+
+        // 第一步：准备所有需要写入的数据
+        byte[] pileCodeBytes = BCDUtil.stringToBcdBytes(dto.getPileCode(), 7);
+        int executeControl = dto.getExecuteControl();
+
+        // 第二步：按照协议顺序写入数据
+        buffer.writeBytes(pileCodeBytes);
+        buffer.writeByte(executeControl);
+
         return buffer;
     }
 }

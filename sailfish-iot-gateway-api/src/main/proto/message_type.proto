@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package com.sailfish.gateway.kafka.message;
+
+option java_multiple_files = true;
+option java_package = "com.sailfish.gateway.kafka.message";
+option java_outer_classname = "MessageTypeProto";
+
+// 消息类型定义 (基于云快充1.5协议)
+enum MessageType {
+  // 未知类型
+  UNKNOWN = 0;
+
+  // --- 上行消息 ---
+  LOGIN_AUTH_REQUEST = 0x01; // 登录认证请求
+  HEARTBEAT_REQUEST = 0x03; // 心跳请求
+  BILLING_MODEL_VALIDATION_REQUEST = 0x05; // 计费模型验证请求
+  BILLING_MODEL_REQUEST = 0x09; // 计费模型请求
+  OFFLINE_MONITOR_DATA_REQUEST = 0x13; // 离线监测数据
+  REMOTE_START_COMMAND_REPLY = 0x33; // 远程开机回复
+  REMOTE_STOP_COMMAND_REPLY = 0x35; // 远程停机回复
+  TRANSACTION_RECORD = 0x3B; // 交易记录
+  TIME_SETTING_REPLY = 0x55; // 对时设置回复
+  BILLING_MODEL_SETTING_REPLY = 0x57; // 计费模型设置回复
+  REMOTE_REBOOT_REPLY = 0x91; // 远程重启回复
+  REMOTE_UPDATE_REPLY = 0x93; // 远程更新回复
+
+  // --- 下行消息 ---
+  LOGIN_AUTH_RESPONSE = 0x02; // 登录认证响应
+  HEARTBEAT_RESPONSE = 0x04; // 心跳响应
+  BILLING_MODEL_VALIDATION_RESPONSE = 0x06; // 计费模型验证响应
+  BILLING_MODEL_RESPONSE = 0x0A; // 计费模型响应
+  TRANSACTION_RECORD_ACK_RESPONSE = 0x40; // 交易记录确认
+
+  // --- 下行指令 ---
+  REMOTE_START_COMMAND = 0x34; // 远程开机
+  REMOTE_STOP_COMMAND_REQUEST = 0x36; // 远程停机
+  TIME_SETTING = 0x56; // 对时设置
+  BILLING_MODEL_SETTING = 0x58; // 计费模型设置
+  REMOTE_REBOOT = 0x92; // 远程重启
+  REMOTE_UPDATE = 0x94; // 远程更新
+}

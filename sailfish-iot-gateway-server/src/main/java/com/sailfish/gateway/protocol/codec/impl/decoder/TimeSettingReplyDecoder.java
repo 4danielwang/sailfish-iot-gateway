@@ -15,14 +15,17 @@ import java.time.LocalDateTime;
 public class TimeSettingReplyDecoder implements IMessageDecoder<TimeSettingReply> {
     @Override
     public TimeSettingReply decode(ByteBuf bodyBuffer) {
-        String pileCode = BCDUtil.bcdBytesToString(readBytes(bodyBuffer, 7));
-        LocalDateTime currentTime = CP56Time2aUtil.decode(readBytes(bodyBuffer, 7));
-        return new TimeSettingReply(pileCode, currentTime);
-    }
+        // 第一步：从ByteBuf中读取所有原始数据
+        byte[] pileCodeBytes = new byte[7];
+        bodyBuffer.readBytes(pileCodeBytes);
+        byte[] timeBytes = new byte[7];
+        bodyBuffer.readBytes(timeBytes);
 
-    private byte[] readBytes(ByteBuf buffer, int length) {
-        byte[] bytes = new byte[length];
-        buffer.readBytes(bytes);
-        return bytes;
+        // 第二步：创建对象并设置属性（数据格式转换）
+        TimeSettingReply reply = new TimeSettingReply();
+        reply.setPileCode(BCDUtil.bcdBytesToString(pileCodeBytes));
+        reply.setCurrentTime(CP56Time2aUtil.decode(timeBytes));
+
+        return reply;
     }
 }

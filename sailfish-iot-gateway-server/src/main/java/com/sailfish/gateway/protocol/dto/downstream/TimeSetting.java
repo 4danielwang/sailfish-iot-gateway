@@ -14,11 +14,13 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class TimeSetting {
 
+    /**
+     * 桩编号 BCD 码 7
+     */
     private String pileCode;
-    private LocalDateTime currentTime;
 
-    public TimeSetting(String pileCode, LocalDateTime currentTime) {
-        this.pileCode = pileCode;
-        this.currentTime = currentTime;
-    }
+    /**
+     * 当前时间 BIN 码 7 CP56Time2a 格式
+     */
+    private LocalDateTime currentTime;
 }

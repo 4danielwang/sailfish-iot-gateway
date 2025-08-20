@@ -24,8 +24,8 @@ public class CommandHandlerFactory {
     @Autowired
     private ApplicationContext applicationContext;
 
-    private final Map<Byte, IUpstreamCommandHandler> upstreamHandlerMap = new HashMap<>();
-    private final Map<Byte, IDownstreamCommandHandler<?>> downstreamHandlerMap = new HashMap<>();
+    private final Map<Integer, IUpstreamCommandHandler> upstreamHandlerMap = new HashMap<>();
+    private final Map<Integer, IDownstreamCommandHandler<?>> downstreamHandlerMap = new HashMap<>();
 
 
     @PostConstruct
@@ -33,7 +33,7 @@ public class CommandHandlerFactory {
         Map<String, Object> beans = applicationContext.getBeansWithAnnotation(CommandHandler.class);
         for (Object bean : beans.values()) {
             CommandHandler annotation = bean.getClass().getAnnotation(CommandHandler.class);
-            byte frameType = annotation.frameType();
+            int frameType = annotation.frameType();
             MessageDirection direction = annotation.direction();
 
             switch (direction) {
@@ -62,11 +62,11 @@ public class CommandHandlerFactory {
         }
     }
 
-    public IUpstreamCommandHandler getUpstreamHandler(byte frameType) {
+    public IUpstreamCommandHandler getUpstreamHandler(int frameType) {
         return upstreamHandlerMap.get(frameType);
     }
 
-    public IDownstreamCommandHandler getDownstreamHandler(byte frameType) {
+    public IDownstreamCommandHandler getDownstreamHandler(int frameType) {
         return downstreamHandlerMap.get(frameType);
     }
 }

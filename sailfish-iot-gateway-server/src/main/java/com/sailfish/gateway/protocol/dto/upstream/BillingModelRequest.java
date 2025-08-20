@@ -14,7 +14,7 @@ import lombok.NoArgsConstructor;
 public class BillingModelRequest {
 
     /**
-     * 桩编号 (BCD 码 7字节，不足7位补0)
+     * 桩编号 BCD 码 7 不足 7 位补 0
      */
     private String pileCode;
 

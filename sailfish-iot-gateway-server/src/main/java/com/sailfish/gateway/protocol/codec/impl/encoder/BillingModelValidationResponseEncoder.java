@@ -13,10 +13,19 @@ import org.springframework.stereotype.Component;
 public class BillingModelValidationResponseEncoder implements IMessageEncoder<BillingModelValidationResponse> {
     @Override
     public ByteBuf encode(BillingModelValidationResponse dto) {
+        // 创建缓冲区
         ByteBuf buffer = Unpooled.buffer();
-        buffer.writeBytes(BCDUtil.stringToBcdBytes(dto.getPileCode(), 7));
-        buffer.writeBytes(BCDUtil.stringToBcdBytes(dto.getBillingModelNo(), 2));
-        buffer.writeByte(dto.getValidationResult());
+
+        // 第一步：准备所有需要写入的数据
+        byte[] pileCodeBytes = BCDUtil.stringToBcdBytes(dto.getPileCode(), 7);
+        byte[] modelNoBytes = BCDUtil.stringToBcdBytes(dto.getBillingModelNo(), 2);
+        int validationResult = dto.getValidationResult();
+
+        // 第二步：按照协议顺序写入数据
+        buffer.writeBytes(pileCodeBytes);
+        buffer.writeBytes(modelNoBytes);
+        buffer.writeByte(validationResult);
+
         return buffer;
     }
 }

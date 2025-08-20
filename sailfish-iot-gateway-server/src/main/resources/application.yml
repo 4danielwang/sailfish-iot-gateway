@@ -12,7 +12,7 @@ spring:
     bootstrap-servers: localhost:9092
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      # value-serializer is configured in KafkaProducerConfig.java
       acks: all
       retries: 3
       batch-size: 16384
@@ -70,8 +70,6 @@ gateway:
   kafka:
     topics:
       upstream-data: UPSTREAM_DATA_TOPIC
-      downstream-topic: DOWNSTREAM_DATA_TOPIC
-
 
 # 监控配置
 management:

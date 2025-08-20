@@ -12,15 +12,23 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class RemoteStopCommandReply {
 
+    /**
+     * 桩编号 BCD 码 7 不足 7 位补 0
+     */
     private String pileCode;
-    private byte gunNo;
-    private byte stopResult;
-    private byte failReason;
 
-    public RemoteStopCommandReply(String pileCode, byte gunNo, byte stopResult, byte failReason) {
-        this.pileCode = pileCode;
-        this.gunNo = gunNo;
-        this.stopResult = stopResult;
-        this.failReason = failReason;
-    }
+    /**
+     * 枪号 BCD 码 1
+     */
+    private Integer gunNo;
+
+    /**
+     * 停止结果 BCD 码 1 0x00 失败 0x01 成功
+     */
+    private Integer stopResult;
+
+    /**
+     * 失败原因 BIN 码 1 0x00 无 0x01 设备编号不匹配 0x02 枪未处于充电状态 0x03 其他
+     */
+    private Integer failureReason;
 }

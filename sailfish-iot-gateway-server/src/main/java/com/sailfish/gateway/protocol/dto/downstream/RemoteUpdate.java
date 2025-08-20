@@ -12,27 +12,53 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class RemoteUpdate {
 
+    /**
+     * 桩编号 BCD 码 7
+     */
     private String pileCode;
-    private byte pileType;
-    private int pilePower;
-    private String serverAddress;
-    private int serverPort;
-    private String username;
-    private String password;
-    private String filePath;
-    private byte control;
-    private byte downloadTimeout;
 
-    public RemoteUpdate(String pileCode, byte pileType, int pilePower, String serverAddress, int serverPort, String username, String password, String filePath, byte control, byte downloadTimeout) {
-        this.pileCode = pileCode;
-        this.pileType = pileType;
-        this.pilePower = pilePower;
-        this.serverAddress = serverAddress;
-        this.serverPort = serverPort;
-        this.username = username;
-        this.password = password;
-        this.filePath = filePath;
-        this.control = control;
-        this.downloadTimeout = downloadTimeout;
-    }
+    /**
+     * 桩型号 BIN 码 1 0x01：直流 0x02：交流
+     */
+    private Integer pileType;
+
+    /**
+     * 桩功率 BIN 码 2 不足 2 位补零
+     */
+    private Integer pilePower;
+
+    /**
+     * 升级服务器地址 ASCII 码 16 不足 16 位补零
+     */
+    private String upgradeServerAddress;
+
+    /**
+     * 升级服务器端口 BIN 码 2 不足 2 位补零
+     */
+    private Integer upgradeServerPort;
+
+    /**
+     * 用户名 ASCII 码 16 不足 16 位补零
+     */
+    private String username;
+
+    /**
+     * 密码 ASCII 码 16 不足 16 位补零
+     */
+    private String password;
+
+    /**
+     * 文件路径 ASCII 码 32 不足 32 位补零，文件路径名由平台定义
+     */
+    private String filePath;
+
+    /**
+     * 执行控制 BIN 码 1 0x01：立即执行 0x02：空闲执行
+     */
+    private Integer executeControl;
+
+    /**
+     * 下载超时时间 BIN 码 1 单位：min
+     */
+    private Integer downloadTimeout;
 }

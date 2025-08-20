@@ -1,0 +1,108 @@
+syntax = "proto3";
+
+package com.sailfish.gateway.kafka.message.downstream;
+
+import "google/protobuf/timestamp.proto";
+
+option java_package = "com.sailfish.gateway.kafka.message.downstream";
+option java_outer_classname = "Downstream";
+
+// 登录认证响应 (0x02)
+message LoginAuthResponse {
+  string pileCode = 1; // 桩编码
+  int32 result = 2; // 结果
+}
+
+// 心跳响应 (0x04)
+message HeartbeatResponse {
+  string pileCode = 1; // 桩编码
+  int32 gunNo = 2; // 枪号
+  int32 heartbeatAck = 3; // 确认
+}
+
+// 计费模型验证响应 (0x06)
+message BillingModelValidationResponse {
+  string pileCode = 1; // 桩编码
+  string billingModelNo = 2; // 计费模型编号
+  int32 validationResult = 3; // 验证结果
+}
+
+// 计费模型响应 (0x0A)
+message BillingModelResponse {
+  string pileCode = 1; // 桩编码
+  string billingModelNo = 2; // 计费模型编号
+  double tipElectricityRate = 3; // 尖电费费率
+  double tipServiceRate = 4; // 尖服务费费率
+  double peakElectricityRate = 5; // 峰电费费率
+  double peakServiceRate = 6; // 峰服务费费率
+  double flatElectricityRate = 7; // 平电费费率
+  double flatServiceRate = 8; // 平服务费费率
+  double valleyElectricityRate = 9; // 谷电费费率
+  double valleyServiceRate = 10; // 谷服务费费率
+  int32 lossRatio = 11; // 计损比例
+  repeated int32 timeSlotRates = 12; // 48个时段费率号
+}
+
+// 交易记录确认 (0x40)
+message TransactionRecordAckResponse {
+  string transactionNo = 1; // 交易流水号
+  int32 result = 2; // 确认结果
+}
+
+// 远程开机指令 (0x34)
+message RemoteStartCommand {
+  string transactionNo = 1; // 交易流水号
+  string pileCode = 2; // 桩编码
+  int32 gunNo = 3; // 枪号
+  string logicalCardNo = 4; // 逻辑卡号
+  int64 physicalCardNo = 5; // 物理卡号
+  double accountBalance = 6; // 账户余额
+}
+
+// 远程停机指令 (0x36)
+message RemoteStopCommandRequest {
+    string pileCode = 1; // 桩编码
+    int32 gunNo = 2; // 枪号
+}
+
+// 对时设置 (0x56)
+message TimeSetting {
+  string pileCode = 1; // 桩编码
+  google.protobuf.Timestamp currentTime = 2; // 当前时间
+}
+
+// 计费模型设置 (0x58)
+message BillingModelSetting {
+  string pileCode = 1; // 桩编码
+  string billingModelNo = 2; // 计费模型编号
+  double tipElectricityRate = 3; // 尖电费费率
+  double tipServiceRate = 4; // 尖服务费费率
+  double peakElectricityRate = 5; // 峰电费费率
+  double peakServiceRate = 6; // 峰服务费费率
+  double flatElectricityRate = 7; // 平电费费率
+  double flatServiceRate = 8; // 平服务费费率
+  double valleyElectricityRate = 9; // 谷电费费率
+  double valleyServiceRate = 10; // 谷服务费费率
+  int32 lossRatio = 11; // 计损比例
+  repeated int32 timeSlotRates = 12; // 48个时段费率号
+}
+
+// 远程重启 (0x92)
+message RemoteReboot {
+    string pileCode = 1; // 桩编码
+    int32 executeControl = 2; // 执行控制
+}
+
+// 远程更新 (0x94)
+message RemoteUpdate {
+  string pileCode = 1; // 桩编码
+  int32 pileType = 2; // 桩型号
+  int32 pilePower = 3; // 桩功率
+  string upgradeServerAddress = 4; // 服务器地址
+  int32 upgradeServerPort = 5; // 服务器端口
+  string username = 6; // 用户名
+  string password = 7; // 密码
+  string filePath = 8; // 文件路径
+  int32 executeControl = 9; // 执行控制
+  int32 downloadTimeout = 10; // 下载超时
+}

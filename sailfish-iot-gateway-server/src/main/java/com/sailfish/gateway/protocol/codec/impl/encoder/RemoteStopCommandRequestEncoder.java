@@ -13,10 +13,18 @@ import org.springframework.stereotype.Component;
 public class RemoteStopCommandRequestEncoder implements IMessageEncoder<RemoteStopCommandRequest> {
 
     @Override
-    public ByteBuf encode(RemoteStopCommandRequest msg) {
+    public ByteBuf encode(RemoteStopCommandRequest dto) {
+        // 创建缓冲区
         ByteBuf buffer = Unpooled.buffer();
-        buffer.writeBytes(BCDUtil.stringToBcdBytes(msg.getPileCode(), 7));
-        buffer.writeByte(BCDUtil.intToBcdByte(msg.getGunNo()));
+
+        // 第一步：准备所有需要写入的数据
+        byte[] pileCodeBytes = BCDUtil.stringToBcdBytes(dto.getPileCode(), 7);
+        byte[] gunNoBytes = BCDUtil.stringToBcdBytes(String.valueOf(dto.getGunNo()), 1);
+
+        // 第二步：按照协议顺序写入数据
+        buffer.writeBytes(pileCodeBytes);
+        buffer.writeBytes(gunNoBytes);
+
         return buffer;
     }
 }

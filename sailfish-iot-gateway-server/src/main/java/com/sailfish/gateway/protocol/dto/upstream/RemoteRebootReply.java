@@ -13,11 +13,13 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class RemoteRebootReply {
 
+    /**
+     * 桩编号 BCD 码 7
+     */
     private String pileCode;
-    private byte result;
 
-    public RemoteRebootReply(String pileCode, byte result) {
-        this.pileCode = pileCode;
-        this.result = result;
-    }
+    /**
+     * 设置结果 BIN 码 1 0x00 失败 0x01 成功
+     */
+    private Integer settingResult;
 }

@@ -12,14 +12,19 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class BillingModelValidationResponse {
 
+    /**
+     * 桩编号 BCD 码 7 不足 7 位补 0
+     */
     private String pileCode;
-    private String billingModelNo;
-    private byte validationResult;
 
-    public BillingModelValidationResponse(String pileCode, String billingModelNo, byte validationResult) {
-        this.pileCode = pileCode;
-        this.billingModelNo = billingModelNo;
-        this.validationResult = validationResult;
-    }
+    /**
+     * 计费模型编号 BCD 码 2
+     */
+    private String billingModelNo;
+
+    /**
+     * 验证结果 BIN 码 1 0x00 桩计费模型与平台一致 0x01 桩计费模型与平台不一致
+     */
+    private Integer validationResult;
 }
 

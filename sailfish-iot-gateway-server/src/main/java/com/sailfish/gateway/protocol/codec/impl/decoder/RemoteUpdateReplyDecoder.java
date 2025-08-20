@@ -12,14 +12,16 @@ import org.springframework.stereotype.Component;
 public class RemoteUpdateReplyDecoder implements IMessageDecoder<RemoteUpdateReply> {
     @Override
     public RemoteUpdateReply decode(ByteBuf bodyBuffer) {
-        String pileCode = BCDUtil.bcdBytesToString(readBytes(bodyBuffer, 7));
-        byte updateStatus = bodyBuffer.readByte();
-        return new RemoteUpdateReply(pileCode, updateStatus);
-    }
+        // 第一步：从ByteBuf中读取所有原始数据
+        byte[] pileCodeBytes = new byte[7];
+        bodyBuffer.readBytes(pileCodeBytes);
+        int updateStatus = bodyBuffer.readUnsignedByte();
 
-    private byte[] readBytes(ByteBuf buffer, int length) {
-        byte[] bytes = new byte[length];
-        buffer.readBytes(bytes);
-        return bytes;
+        // 第二步：创建对象并设置属性（数据格式转换）
+        RemoteUpdateReply reply = new RemoteUpdateReply();
+        reply.setPileCode(BCDUtil.bcdBytesToString(pileCodeBytes));
+        reply.setUpdateStatus(updateStatus);
+
+        return reply;
     }
 }

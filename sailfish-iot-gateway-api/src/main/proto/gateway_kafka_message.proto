@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package com.sailfish.gateway.kafka.message;
+
+import "google/protobuf/any.proto";
+import "google/protobuf/timestamp.proto";
+import "message_type.proto";
+
+option java_multiple_files = true;
+option java_package = "com.sailfish.gateway.kafka.message";
+option java_outer_classname = "GatewayKafkaMessageProto";
+
+// =================================================================
+// Kafka 消息信封
+// 所有Kafka消息的统一包装结构
+// =================================================================
+message GatewayMessage {
+  // 消息全局唯一ID, 用于追踪
+  string message_id = 1;
+
+  // 设备唯一ID (如:桩编码)
+  string device_id = 2;
+
+  // 消息时间戳
+  google.protobuf.Timestamp timestamp = 3;
+
+  // [核心路由字段] 上行消息携带, 用于业务系统回复
+  string reply_to = 4;
+
+  // 消息类型
+  MessageType message_type = 5;
+
+  // 具体的业务消息体
+  google.protobuf.Any data_body = 6;
+}

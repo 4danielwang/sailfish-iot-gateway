@@ -19,7 +19,7 @@ public @interface CommandHandler {
     /**
      * 帧类型编号（对应协议中的帧类型字段），主要用于上行消息。
      */
-    byte frameType();
+    int frameType();
 
     /**
      * 消息方向，默认为上行。

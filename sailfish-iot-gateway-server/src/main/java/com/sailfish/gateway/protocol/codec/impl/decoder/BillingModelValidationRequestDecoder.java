@@ -12,12 +12,15 @@ import org.springframework.stereotype.Component;
 public class BillingModelValidationRequestDecoder implements IMessageDecoder<BillingModelValidationRequest> {
     @Override
     public BillingModelValidationRequest decode(ByteBuf bodyBuffer) {
-        BillingModelValidationRequest request = new BillingModelValidationRequest();
+        // 第一步：从ByteBuf中读取所有原始数据
         byte[] pileCodeBytes = new byte[7];
         bodyBuffer.readBytes(pileCodeBytes);
-        request.setPileCode(BCDUtil.bcdBytesToString(pileCodeBytes));
         byte[] modelNoBytes = new byte[2];
         bodyBuffer.readBytes(modelNoBytes);
+
+        // 第二步：创建对象并设置属性（数据格式转换）
+        BillingModelValidationRequest request = new BillingModelValidationRequest();
+        request.setPileCode(BCDUtil.bcdBytesToString(pileCodeBytes));
         request.setBillingModelNo(BCDUtil.bcdBytesToString(modelNoBytes));
         return request;
     }

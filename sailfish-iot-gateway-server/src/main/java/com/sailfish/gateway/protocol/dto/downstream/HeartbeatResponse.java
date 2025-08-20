@@ -13,13 +13,19 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class HeartbeatResponse {
 
+    /**
+     * 桩编码 BCD 码 7 不足 7 位补 0
+     */
     private String pileCode;
-    private byte gunNo;
-    private byte heartbeatAck;
 
-    public HeartbeatResponse(String pileCode, byte gunNo, byte heartbeatAck) {
-        this.pileCode = pileCode;
-        this.gunNo = gunNo;
-        this.heartbeatAck = heartbeatAck;
-    }
+    /**
+     * 枪号 BCD 码 1
+     */
+    private Integer gunNo;
+
+    /**
+     * 心跳应答 BIN 码 1 置 0
+     */
+    private Integer heartbeatAck;
+
 }
