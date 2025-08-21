@@ -6,7 +6,7 @@ import com.sailfish.gateway.protocol.dto.upstream.OfflineMonitorDataRequest;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 
-@Mapper
+@Mapper(componentModel = "spring")
 public interface OfflineMonitorDataRequestMapper {
     OfflineMonitorDataRequestMapper INSTANCE = Mappers.getMapper(OfflineMonitorDataRequestMapper.class);
 

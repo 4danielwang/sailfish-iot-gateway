@@ -7,7 +7,7 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.factory.Mappers;
 
-@Mapper(uses = TimestampMapper.class)
+@Mapper(componentModel = "spring", uses = TimestampMapper.class)
 public interface TimeSettingReplyMapper {
     TimeSettingReplyMapper INSTANCE = Mappers.getMapper(TimeSettingReplyMapper.class);
 

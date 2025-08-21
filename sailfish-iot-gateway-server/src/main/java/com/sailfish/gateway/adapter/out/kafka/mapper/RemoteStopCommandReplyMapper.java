@@ -5,7 +5,7 @@ import com.sailfish.gateway.protocol.dto.upstream.RemoteStopCommandReply;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 
-@Mapper
+@Mapper(componentModel = "spring")
 public interface RemoteStopCommandReplyMapper {
     RemoteStopCommandReplyMapper INSTANCE = Mappers.getMapper(RemoteStopCommandReplyMapper.class);
 

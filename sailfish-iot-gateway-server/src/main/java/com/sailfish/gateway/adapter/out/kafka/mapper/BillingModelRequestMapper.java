@@ -6,7 +6,7 @@ import com.sailfish.gateway.protocol.dto.upstream.BillingModelRequest;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 
-@Mapper
+@Mapper(componentModel = "spring")
 public interface BillingModelRequestMapper {
     BillingModelRequestMapper INSTANCE = Mappers.getMapper(BillingModelRequestMapper.class);
 

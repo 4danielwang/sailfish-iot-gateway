@@ -5,7 +5,7 @@ import com.sailfish.gateway.protocol.dto.upstream.BillingModelSettingReply;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 
-@Mapper
+@Mapper(componentModel = "spring")
 public interface BillingModelSettingReplyMapper {
     BillingModelSettingReplyMapper INSTANCE = Mappers.getMapper(BillingModelSettingReplyMapper.class);
 

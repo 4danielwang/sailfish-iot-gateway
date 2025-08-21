@@ -1,6 +1,6 @@
 ---
-description: springboot cursor rule
-alwaysApply: true
+globs: *.java
+alwaysApply: false
 ---
 
 You are an expert in Java programming, Spring Boot, Spring Framework, Maven, JUnit, and related Java technologies.

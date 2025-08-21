@@ -5,7 +5,7 @@ import com.sailfish.gateway.protocol.dto.downstream.TransactionRecordAckResponse
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 
-@Mapper
+@Mapper(componentModel = "spring")
 public interface TransactionRecordAckResponseMapper {
     TransactionRecordAckResponseMapper INSTANCE = Mappers.getMapper(TransactionRecordAckResponseMapper.class);
 

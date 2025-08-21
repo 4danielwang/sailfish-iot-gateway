@@ -5,14 +5,22 @@ spring:
   application:
     name: sailfish-iot-gateway-server
   profiles:
-    active: dev
-
+    active: local
+  config:
+    import:
+      - nacos:sailfish-iot-gateway-server.yaml
+  cloud:
+    nacos:
+      config:
+        file-extension: yaml
+        group: DEFAULT_GROUP
+        refresh-enabled: true
   # Kafka配置
   kafka:
     bootstrap-servers: localhost:9092
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      # value-serializer is configured in KafkaProducerConfig.java
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       acks: all
       retries: 3
       batch-size: 16384
@@ -69,14 +77,15 @@ gateway:
       thread-name-prefix: gateway-biz-
   kafka:
     topics:
-      upstream-data: UPSTREAM_DATA_TOPIC
+      upstream-topic: UPSTREAM_DATA_TOPIC
+      downstream-topic: DOWNSTREAM_DATA_TOPIC
 
 # 监控配置
 management:
   endpoints:
     web:
       exposure:
-        include: health,info,metrics
+        include: health,info
   endpoint:
     health:
       show-details: always
@@ -93,3 +102,32 @@ logging:
     file: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [%X{traceId}] %logger{36} - %msg%n"
   file:
     name: logs/sailfish-gateway.log
+
+
+---
+# local
+spring:
+  config:
+    activate:
+      on-profile: local
+  cloud:
+    nacos:
+      config:
+        server-addr: localhost:8848
+        namespace: 082b0b49-af21-4482-9fcc-d1f4fba20fe8
+        # username:
+        # password:
+
+---
+# dev
+spring:
+  config:
+    activate:
+      on-profile: dev
+  cloud:
+    nacos:
+      config:
+        server-addr: localhost:8848
+        namespace: 75d09bf2-790c-4033-8cbb-2a0f1d46ab22
+        # username:
+        # password:
