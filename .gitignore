@@ -40,3 +40,7 @@ build/
 /.idea/
 /.VSCodeCounter/
 /logs/
+/.VSCodeCounter/
+/logs/
+/.idea/
+/.cursor/

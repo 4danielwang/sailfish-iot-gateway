@@ -1,10 +1,30 @@
 server:
-  port: 8080
+  port: 8900
 
 spring:
   application:
     name: sailfish-iot-admin-server
+  profiles:
+    active: local
+  config:
+    import:
+      - nacos:sailfish-iot-admin-server.yaml
 
+---
+# local
+spring:
+  config:
+    activate:
+      on-profile: local
+  cloud:
+    nacos:
+      discovery:
+        namespace: 082b0b49-af21-4482-9fcc-d1f4fba20fe8
+      config:
+        server-addr: localhost:8848
+        namespace: 082b0b49-af21-4482-9fcc-d1f4fba20fe8
+        # username:
+        # password:
 dubbo:
   application:
     name: ${spring.application.name}
@@ -13,5 +33,7 @@ dubbo:
     port: -1
   registry:
     address: nacos://localhost:8848
+    parameters:
+        namespace: 082b0b49-af21-4482-9fcc-d1f4fba20fe8
   scan:
     base-packages: com.sailfish.admin.service.impl
