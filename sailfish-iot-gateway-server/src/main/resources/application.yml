@@ -24,19 +24,25 @@ spring:
     bootstrap-servers: localhost:9092
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      #      value-serializer: io.confluent.kafka.serializers.protobuf.KafkaProtobufSerializer
+      value-serializer: org.apache.kafka.common.serialization.ByteArraySerializer
       acks: all
       retries: 3
+      properties:
+        enable.idempotence: true
+        max.in.flight.requests.per.connection: 1
       batch-size: 16384
       linger-ms: 10
       buffer-memory: 33554432
     consumer:
       group-id: sailfish-gateway-group
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.ByteArrayDeserializer
       auto-offset-reset: latest
       enable-auto-commit: false
       max-poll-records: 100
+    listener:
+      ack-mode: manual_immediate
 
   # Jackson配置
   jackson:
@@ -69,7 +75,8 @@ gateway:
   kafka:
     topics:
       upstream-topic: UPSTREAM_DATA_TOPIC
-      downstream-topic: DOWNSTREAM_DATA_TOPIC
+      downstream-topic-pattern: DOWNSTREAM_DATA_TOPIC_%s # %s 将被替换为 instanceId
+  instance-id: ${spring.application.name}-1 # 网关实例id 集群部署时需保证唯一
 
 # 监控配置
 management:
@@ -120,7 +127,7 @@ dubbo:
       namespace: 082b0b49-af21-4482-9fcc-d1f4fba20fe8
   protocol:
     name: tri
-    port: 20881
+    port: -1
   scan:
     base-packages: com.sailfish.gateway.adapter.in.dubbo
 
@@ -135,7 +142,7 @@ spring:
       discovery:
         namespace: 75d09bf2-790c-4033-8cbb-2a0f1d46ab22
         metadata:
-          instance-id: instance-dev
+          instance-id: ${gateway.instance-id}
       config:
         server-addr: localhost:8848
         namespace: 75d09bf2-790c-4033-8cbb-2a0f1d46ab22
@@ -152,6 +159,6 @@ dubbo:
       namespace: 75d09bf2-790c-4033-8cbb-2a0f1d46ab22
   protocol:
     name: tri
-    port: 20881
+    port: -1
   scan:
     base-packages: com.sailfish.gateway.adapter.in.dubbo

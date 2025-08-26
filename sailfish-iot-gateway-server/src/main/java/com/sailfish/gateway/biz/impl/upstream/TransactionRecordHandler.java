@@ -47,7 +47,7 @@ public class TransactionRecordHandler implements IUpstreamCommandHandler<Transac
         // TODO: 从 Nacos 或配置中获取当前网关实例的专属下行 topic
         String replyToTopic = "DOWNSTREAM_TOPIC_" + gatewayProperties.getServer().getPort(); // 示例
         kafkaProducerService.send(
-                gatewayProperties.getKafka().getTopics().getUpstreamData(),
+                gatewayProperties.getKafka().getTopics().getUpstreamTopic(),
                 request.getPileCode(),
                 pbMessage,
                 replyToTopic

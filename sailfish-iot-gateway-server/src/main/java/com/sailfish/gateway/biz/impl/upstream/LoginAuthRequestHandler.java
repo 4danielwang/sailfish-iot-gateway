@@ -51,7 +51,7 @@ public class LoginAuthRequestHandler implements IUpstreamCommandHandler<LoginAut
 
         // 3. 将登录请求消息发送到 MQ，由 iot-admin-server 异步处理并回复登录响应
         kafkaProducerService.send(
-                gatewayProperties.getKafka().getTopics().getUpstreamData(),
+                gatewayProperties.getKafka().getTopics().getUpstreamTopic(),
                 request.getPileCode(),
                 pbMessage
         );

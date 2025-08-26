@@ -45,7 +45,7 @@ public class HeartbeatRequestHandler implements IUpstreamCommandHandler<Heartbea
 
         // 3. 将心跳消息（包含枪状态等）发送到 MQ，由 iot-admin-server 异步处理并回复心跳响应
         kafkaProducerService.send(
-                gatewayProperties.getKafka().getTopics().getUpstreamData(),
+                gatewayProperties.getKafka().getTopics().getUpstreamTopic(),
                 request.getPileCode(),
                 pbMessage
         );

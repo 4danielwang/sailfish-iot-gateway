@@ -44,7 +44,7 @@ public class BillingModelValidationRequestHandler implements IUpstreamCommandHan
 
         // 2. 将计费模型验证请求发送到 MQ，由 iot-admin-server 异步处理并回复验证结果
         kafkaProducerService.send(
-                gatewayProperties.getKafka().getTopics().getUpstreamData(),
+                gatewayProperties.getKafka().getTopics().getUpstreamTopic(),
                 request.getPileCode(),
                 pbMessage
         );

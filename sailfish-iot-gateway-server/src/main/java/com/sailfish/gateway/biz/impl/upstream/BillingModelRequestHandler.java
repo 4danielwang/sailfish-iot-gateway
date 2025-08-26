@@ -44,7 +44,7 @@ public class BillingModelRequestHandler implements IUpstreamCommandHandler<Billi
 
         // 2. 将计费模型请求发送到 MQ，由 iot-admin-server 异步处理并回复最新的计费模型
         kafkaProducerService.send(
-                gatewayProperties.getKafka().getTopics().getUpstreamData(),
+                gatewayProperties.getKafka().getTopics().getUpstreamTopic(),
                 request.getPileCode(),
                 pbMessage
         );

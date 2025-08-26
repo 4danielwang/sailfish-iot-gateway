@@ -44,7 +44,7 @@ public class OfflineMonitorDataRequestHandler implements IUpstreamCommandHandler
 
         // 2. 调用 KafkaProducerService 将消息发送到 UPSTREAM_DATA_TOPIC
         kafkaProducerService.send(
-                gatewayProperties.getKafka().getTopics().getUpstreamData(),
+                gatewayProperties.getKafka().getTopics().getUpstreamTopic(),
                 request.getPileCode(),
                 pbMessage
         );

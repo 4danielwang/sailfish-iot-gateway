@@ -10,6 +10,17 @@ spring:
     import:
       - nacos:sailfish-iot-admin-server.yaml
 
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: sailfish-admin-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.ByteArrayDeserializer
+      auto-offset-reset: latest
+      enable-auto-commit: false
+    listener:
+      ack-mode: manual_immediate
+
 ---
 # local
 spring:
@@ -34,6 +45,6 @@ dubbo:
   registry:
     address: nacos://localhost:8848
     parameters:
-        namespace: 082b0b49-af21-4482-9fcc-d1f4fba20fe8
+      namespace: 082b0b49-af21-4482-9fcc-d1f4fba20fe8
   scan:
     base-packages: com.sailfish.admin.service.impl

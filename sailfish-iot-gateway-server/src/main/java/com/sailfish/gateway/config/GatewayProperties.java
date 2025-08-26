@@ -215,13 +215,13 @@ public class GatewayProperties {
              * 上行数据Topic
              */
             @NotBlank
-            private String upstreamData = "UPSTREAM_DATA_TOPIC";
+            private String upstreamTopic = "UPSTREAM_DATA_TOPIC";
 
             /**
-             * 设备回复Topic
+             * 下行数据Topic模板, %s 将被替换为 instanceId
              */
             @NotBlank
-            private String deviceReply = "DEVICE_REPLY_TOPIC";
+            private String downstreamTopicPattern = "DOWNSTREAM_DATA_TOPIC_%s";
         }
     }
 }
